@@ -1,0 +1,378 @@
+/* Horarios de Recolección del Ciudadano */
+
+.hr-screen {
+  position: relative;
+  min-height: 100vh;
+  background: #0d0d1a;
+  color: #fff;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+.hr-screen * {
+  box-sizing: border-box;
+}
+
+.hr-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100vh;
+}
+
+.hr-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.04);
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 14px;
+}
+
+.hr-sidebar-user {
+  padding: 12px;
+  background: rgba(14, 165, 233, 0.1);
+  border-radius: 14px;
+  border: 1px solid rgba(14, 165, 233, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.hr-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(14, 165, 233, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.hr-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hr-avatar-text {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hr-avatar-sub {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.hr-sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hr-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: background 0.2s, color 0.2s;
+}
+
+.hr-nav-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.hr-nav-item.active {
+  background: rgba(14, 165, 233, 0.15);
+  border: 1px solid rgba(14, 165, 233, 0.35);
+  color: #fff;
+}
+
+.hr-sidebar-footer {
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.hr-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: none;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: rgba(239, 68, 68, 0.8);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s;
+}
+
+.hr-logout-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.hr-main {
+  flex: 1;
+  padding: 28px;
+  overflow-y: auto;
+  max-height: 100vh;
+}
+
+.hr-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.hr-topbar h1 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.hr-refresh-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.hr-refresh-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hr-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.hr-busqueda {
+  flex: 1;
+  min-width: 200px;
+  padding: 11px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.hr-busqueda:focus {
+  border-color: #0ea5e9;
+  border-width: 2px;
+}
+
+.hr-busqueda::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.hr-select {
+  padding: 11px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  min-width: 160px;
+}
+
+.hr-select:focus {
+  border-color: #0ea5e9;
+  border-width: 2px;
+}
+
+.hr-select option {
+  background: #12122a;
+  color: #fff;
+}
+
+.hr-estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.hr-estado-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+.hr-estado-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 4px;
+}
+
+.hr-estado-sub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.35);
+  max-width: 300px;
+}
+
+.hr-loading-spinner {
+  width: 36px;
+  height: 36px;
+  border: 4px solid rgba(255, 255, 255, 0.15);
+  border-top-color: #0ea5e9;
+  border-radius: 50%;
+  animation: hr-spin 0.8s linear infinite;
+  margin-bottom: 14px;
+}
+
+@keyframes hr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hr-reintentar-btn {
+  margin-top: 12px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(14, 165, 233, 0.4);
+  background: rgba(14, 165, 233, 0.1);
+  color: #0ea5e9;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.hr-reintentar-btn:hover {
+  background: rgba(14, 165, 233, 0.2);
+}
+
+.hr-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hr-card {
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.hr-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(14, 165, 233, 0.3);
+}
+
+.hr-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.hr-card-titulo {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.hr-card-distrito {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 10px;
+}
+
+.hr-horarios {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hr-horario-fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: rgba(14, 165, 233, 0.06);
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.hr-dia {
+  font-weight: 600;
+  color: #0ea5e9;
+  min-width: 80px;
+}
+
+.hr-hora {
+  color: rgba(255, 255, 255, 0.75);
+  min-width: 90px;
+}
+
+.hr-sin-horarios {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.35);
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .hr-sidebar {
+    display: none;
+  }
+
+  .hr-main {
+    padding: 16px;
+    max-height: none;
+  }
+
+  .hr-controls {
+    flex-direction: column;
+  }
+
+  .hr-busqueda,
+  .hr-select {
+    width: 100%;
+  }
+}

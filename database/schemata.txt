@@ -1,0 +1,134 @@
+## Table `roles`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id_rol` | `int4` | Primary |
+| `nombre` | `varchar` |  Unique |
+
+## Table `zonas`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id_zona` | `int4` | Primary |
+| `nombre` | `varchar` |  |
+| `descripcion` | `text` |  Nullable |
+
+## Table `usuarios`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id_usuario` | `int4` | Primary |
+| `nombre` | `varchar` |  |
+| `apellido` | `varchar` |  |
+| `correo` | `varchar` |  Unique |
+| `telefono` | `varchar` |  Nullable |
+| `direccion` | `text` |  Nullable |
+| `latitud` | `numeric` |  Nullable |
+| `longitud` | `numeric` |  Nullable |
+| `id_rol` | `int4` |  |
+| `id_zona` | `int4` |  Nullable |
+| `estado` | `bool` |  Nullable |
+| `fecha_registro` | `timestamp` |  Nullable |
+| `auth_id` | `uuid` |  Nullable Unique |
+| `password_hash` | `text` |  Nullable |
+
+## Table `rutas`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id_ruta` | `int4` | Primary |
+| `nombre` | `varchar` |  |
+| `descripcion` | `text` |  Nullable |
+| `id_zona` | `int4` |  |
+| `estado` | `bool` |  Nullable |
+
+## Table `ruta_puntos`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id_punto` | `int4` | Primary |
+| `id_ruta` | `int4` |  |
+| `latitud` | `numeric` |  |
+| `longitud` | `numeric` |  |
+| `orden_recorrido` | `int4` |  |
+
+## Table `horarios`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id_horario` | `int4` | Primary |
+| `id_ruta` | `int4` |  |
+| `dia_semana` | `varchar` |  |
+| `hora_inicio` | `time` |  |
+| `hora_fin` | `time` |  |
+
+## Table `users`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `uuid` | Primary |
+| `email` | `varchar` |  Unique |
+| `password_hash` | `varchar` |  |
+| `nombre` | `varchar` |  |
+| `primer_apellido` | `varchar` |  Nullable |
+| `segundo_apellido` | `varchar` |  Nullable |
+| `rol` | `varchar` |  |
+| `activo` | `bool` |  Nullable |
+| `created_at` | `timestamptz` |  Nullable |
+| `updated_at` | `timestamptz` |  Nullable |
+| `ultimo_login` | `timestamptz` |  Nullable |
+
+## Table `reportes_malos_trabajos`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id_reporte` | `int4` | Primary Identity |
+| `titulo` | `varchar` |  Nullable |
+| `descripcion` | `text` |  |
+| `distrito` | `varchar` |  |
+| `latitud` | `numeric` |  |
+| `longitud` | `numeric` |  |
+| `foto_url` | `text` |  Nullable |
+| `estado` | `varchar` |  Nullable |
+| `user_id` | `uuid` |  Nullable |
+| `created_at` | `timestamptz` |  Nullable |
+
+## Table `refresh_tokens`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `uuid` | Primary |
+| `user_id` | `uuid` |  |
+| `token_hash` | `varchar` |  Unique |
+| `expires_at` | `timestamptz` |  |
+| `created_at` | `timestamptz` |  Nullable |
+| `revoked` | `bool` |  Nullable |
+
+## RLS Policies
+
+### `usuarios`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `Insertar propio perfil` | INSERT | public | PERMISSIVE | — | `(auth.uid() = auth_id)` |
+| `Actualizar propio perfil` | UPDATE | public | PERMISSIVE | `(auth.uid() = auth_id)` | — |
+| `Ver propio perfil` | SELECT | public | PERMISSIVE | `(auth.uid() = auth_id)` | — |
+

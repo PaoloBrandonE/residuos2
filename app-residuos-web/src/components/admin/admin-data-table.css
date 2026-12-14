@@ -1,0 +1,171 @@
+/* ═════════════════════════════════════════════════════════════
+ * AdminDataTable — tabla reutilizable del Administrador Municipal
+ * ═════════════════════════════════════════════════════════════ */
+
+/* Controles (búsqueda + filtros) */
+.dat-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.dat-input {
+  flex: 1;
+  min-width: 200px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 8px 14px;
+  color: #fff;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.dat-input:focus {
+  border-color: rgba(14, 165, 233, 0.5);
+}
+
+.dat-select {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: #fff;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+}
+
+.dat-select option {
+  background: #12122A;
+  color: #fff;
+}
+
+.dat-refresh-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 6px 12px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.dat-refresh-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dat-refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Tabla */
+.dat-tabla-wrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dat-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.dat-tabla thead th {
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+}
+
+.dat-tabla tbody td {
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  vertical-align: middle;
+}
+
+.dat-tabla tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dat-tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Estado vacío */
+.dat-vacio {
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.dat-vacio-icono {
+  font-size: 40px;
+  margin-bottom: 10px;
+  opacity: 0.5;
+}
+
+.dat-vacio-titulo {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Paginación */
+.dat-paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.dat-pag-info {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.dat-pag-botones {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.dat-pag-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 6px 12px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 36px;
+}
+
+.dat-pag-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dat-pag-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

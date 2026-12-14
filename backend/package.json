@@ -1,0 +1,36 @@
+{
+  "name": "app-residuos-backend",
+  "version": "1.0.0",
+  "description": "Backend Node.js + Express para Sistema de Gestión de Residuos UNSAAC",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "seed": "node scripts/seed.js"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "keywords": [
+    "express",
+    "residuos",
+    "unsaac",
+    "jwt",
+    "supabase"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "firebase-admin": "^14.2.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.2",
+    "ws": "^8.21.2"
+  }
+}

@@ -1,0 +1,2532 @@
+\documentclass[12pt,a4paper]{article}
+
+% Paquetes esenciales
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\setcounter{tocdepth}{3}
+
+\usepackage{array}
+\usepackage{colortbl}
+% Paquetes para algoritmos y código
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+% Paquetes de soporte adicional
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{lscape}
+\usepackage{multicol}
+\usepackage{longtable}
+\usepackage{placeins}
+\usepackage{siunitx}
+\usepackage{caption}
+\usepackage{circuitikz}
+
+% Configuración de captions
+\captionsetup[table]{position=above}
+
+% Configuración para listings - DEFINIR COLORES PRIMERO
+\definecolor{codebg}{rgb}{0.97,0.97,0.97}
+\definecolor{keywordcolor}{rgb}{0.3,0.1,0.6}
+\definecolor{commentcolor}{rgb}{0.0,0.5,0.0}
+\definecolor{stringcolor}{rgb}{0.6,0.1,0.1}
+\definecolor{mygray}{rgb}{0.5,0.5,0.5}
+\definecolor{mygreen}{rgb}{0,0.6,0}
+\definecolor{myblue}{rgb}{0.2,0.2,1}
+
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{myblue}\bfseries,
+    commentstyle=\color{mygreen}\itshape,
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny\color{mygray},
+    stepnumber=1,
+    breaklines=true,
+    backgroundcolor=\color{black!5},
+    frame=single,
+    captionpos=b
+}
+
+% Configuración para pseudocódigo
+\lstdefinelanguage{Pseudocode}{
+  morekeywords={
+    ALGORITMO, PROCEDIMIENTO, FUNCIÓN, ESTRUCTURA,
+    ENTRADA, SALIDA, INICIO, FIN,
+    PARA, HASTA, HACER, SI, ENTONCES, SINO, MIENTRAS, MOD, RETORNAR,
+    IMPRIMIR, NULL, INFINITO, FALSO, VERDADERO,
+    NO, Y, O, NOT, EN, CADA
+  },
+  sensitive=false,
+  morecomment=[l]{//},
+  morestring=[b]",
+}
+
+% Definición de lenguaje JSON para listings (no soportado nativamente)
+\lstdefinelanguage{JSON}{
+  keywords={true,false,null},
+  keywordstyle=\color{myblue}\bfseries,
+  ndkeywords={},
+  ndkeywordstyle=\color{red}\bfseries,
+  sensitive=true,
+  morestring=[b]",
+  morestring=[d]',
+  moredelim=[s][\color{mygray}]{\{}{\}},
+  moredelim=[s][\color{mygray}]{[}{]},
+  literate=
+    *{0}{{{\color{myblue}0}}}{1}
+     {1}{{{\color{myblue}1}}}{1}
+     {2}{{{\color{myblue}2}}}{1}
+     {3}{{{\color{myblue}3}}}{1}
+     {4}{{{\color{myblue}4}}}{1}
+     {5}{{{\color{myblue}5}}}{1}
+     {6}{{{\color{myblue}6}}}{1}
+     {7}{{{\color{myblue}7}}}{1}
+     {8}{{{\color{myblue}8}}}{1}
+     {9}{{{\color{myblue}9}}}{1}
+     {\{}{{{\color{mygray}\{}}}{1}
+     {\}}{{{\color{mygray}\}}}}{1}
+}
+
+% Hipervínculos - DEBE IR AL FINAL (pero antes de biblatex en algunos casos)
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    pdftitle={Anexos del Proyecto},
+    pdfpagemode=FullScreen,
+}
+\urlstyle{same}
+
+% Encabezado y pie de página
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Ing. de Software }
+% Comentado porque el archivo no existe
+% \fancyhead[R]{\includegraphics[width=2cm]{imagotipo.png}}
+\cfoot{\thepage}
+
+% Bibliografía - Comentada porque el archivo no existe
+% \usepackage[backend=bibtex,style=ieee]{biblatex}
+% \addbibresource{referencias.bib}
+
+% Traducción de comandos de algoritmo - CORREGIDO
+\floatname{algorithm}{Algoritmo}
+\renewcommand{\algorithmicrequire}{\textbf{Entrada:}}
+\renewcommand{\algorithmicensure}{\textbf{Salida:}}
+\renewcommand{\algorithmicwhile}{\textbf{mientras}}
+\renewcommand{\algorithmicif}{\textbf{si}}
+\renewcommand{\algorithmicelse}{\textbf{sino}}
+\renewcommand{\algorithmicreturn}{\textbf{retornar}}
+\renewcommand{\algorithmicforall}{\textbf{para todo}}
+\renewcommand{\algorithmicloop}{\textbf{repetir}}
+\renewcommand{\algorithmicrepeat}{\textbf{repetir}}
+\renewcommand{\algorithmicuntil}{\textbf{hasta que}}
+
+% Redefinir el entorno algorithmic para usar español
+\renewenvironment{algorithmic}[1][0]{
+  \begin{algpseudocode}[#1]
+}{
+  \end{algpseudocode}
+}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    {\Huge\bfseries Universidad San Antonio Abad del Cusco}
+    \vspace{0.5cm}
+    \rule{\textwidth}{0.5pt}
+    {\LARGE Facultad de Ingeniería Eléctrica, Electrónica, Informática y Mecánica}
+    \rule{\textwidth}{0.5pt}
+    \vspace{0.5cm}
+    {\Large Ingeniería Informática y de Sistemas}
+    \vspace{0.5cm}
+    
+    % TABLA DE IMÁGENES - VERSIÓN CORREGIDA
+    \begin{tabular}{cc}
+        \includegraphics[width=0.35\textwidth]{Escudo_UNSAAC.png} & 
+        \includegraphics[width=0.35\textwidth]{logoU.png} \\
+
+    \end{tabular}
+    
+    \vspace{0.5cm}
+    \begin{minipage}{\textwidth}
+        \centering
+        
+        \Huge\bfseries Sistema Inteligente de Recolección de Residuos Sólidos Segregados.
+
+        
+    \end{minipage}
+    \vspace{0.4cm}
+
+    
+    {\LARGE Curso: Ing. de Software}
+    \vspace{0.5cm}
+    
+\textbf{Docente reservado}
+
+    
+    \vspace{0.5cm}
+    \textbf{Integrantes:}
+    
+    \vspace{0.3cm}
+    \begin{tabular}{l@{\hspace{1cm}}l}
+Integrante A & --- \\
+Integrante B & --- \\
+Integrante C & ---
+    \end{tabular}
+
+    \vspace{0.8cm}
+    \textbf{Fecha:} \today
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{DATOS GENERALES DEL PROYECTO}
+
+\subsection{Título del proyecto}
+
+\textbf{Sistema Inteligente Web y Móvil para la Gestión y Optimización de la Recolección de Residuos Sólidos Urbanos}
+
+\vspace{0.5cm}
+
+\subsection{Objetivo general y específicos}
+
+\subsubsection*{Objetivo General}
+
+Desarrollar un sistema web y móvil orientado a la gestión de notificaciones, reportes y monitoreo de la recolección de residuos sólidos urbanos, permitiendo optimizar la comunicación entre los ciudadanos y el servicio de limpieza pública mediante herramientas de geolocalización, alertas y visualización de rutas.
+
+\subsubsection*{Objetivos Específicos}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Implementar un sistema de alertas y notificaciones sobre la proximidad del camión recolector y cambios en el servicio.
+    
+    \item Desarrollar un módulo de reportes de acumulación de basura para que los ciudadanos puedan informar incidencias en tiempo real.
+    
+    \item Permitir consultas sobre horarios y rutas de recolección según la ubicación del usuario.
+    
+    \item Mostrar visualmente las rutas de los camiones recolectores mediante mapas interactivos.
+    
+    \item Generar reportes relacionados al cumplimiento de rutas, residuos recolectados y desempeño del servicio.
+    
+    \item Implementar un sistema de clasificación de residuos para fomentar una adecuada segregación y reciclaje.
+    
+    \item Incorporar funcionalidades de monitoreo y ubicación en tiempo real del camión recolector.
+    
+    \item Facilitar la gestión de usuarios y administración de la información dentro del sistema.
+\end{itemize}
+
+\subsection{Alcance del sistema}
+
+El sistema estará orientado a mejorar la comunicación y gestión del proceso de recolección de residuos sólidos mediante una plataforma web y móvil. Las funcionalidades implementadas estarán basadas exclusivamente en las historias de usuario definidas para el proyecto.
+
+El sistema permitirá:
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Inicio de sesión y gestión de usuarios.
+    
+    \item Consulta de horarios y rutas de recolección.
+    
+    \item Registro y visualización de reportes de acumulación de basura.
+    
+    \item Generación y visualización de reportes relacionados al servicio de limpieza.
+    
+    \item Reporte de malos trabajos o incidencias relacionadas con la recolección.
+    
+    \item Visualización de la ubicación y ruta del camión recolector.
+    
+    \item Clasificación de residuos según categorías establecidas.
+    
+    \item Visualización de residuos recolectados por zona.
+    
+    \item Seguimiento del cumplimiento de rutas.
+    
+    \item Envío de notificaciones sobre cercanía del recolector.
+    
+    \item Avisos relacionados a cancelaciones o interrupciones del servicio.
+\end{itemize}
+
+\subsubsection*{Limitaciones del sistema}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item La aplicación móvil será desarrollada únicamente para dispositivos Android.
+    
+    \item El sistema requerirá conexión a internet para el acceso a mapas, reportes y notificaciones en tiempo real.
+    
+    \item La precisión de la ubicación del camión recolector dependerá del servicio GPS y de la conectividad disponible.
+\end{itemize}
+
+
+
+\subsection{Justificación del proyecto}
+
+La gestión de residuos sólidos representa actualmente una problemática importante en diversas regiones del Perú. En ciudades del norte del país, como algunas zonas de Piura, se evidencian dificultades relacionadas con la acumulación de basura, deficiencias en la frecuencia de recolección y limitada capacidad de respuesta ante incidencias ambientales. Estas situaciones afectan directamente la salud pública, la calidad de vida de la población y el entorno urbano.
+
+En el caso de la ciudad del Cusco, si bien el servicio de recolección no presenta niveles críticos en comparación con otras regiones, todavía existen oportunidades de mejora relacionadas con la optimización de rutas, la gestión eficiente de recursos y la comunicación con los ciudadanos. Además, persisten problemas asociados a la falta de cultura ambiental, escasa conciencia sobre la contaminación y un limitado conocimiento acerca de la correcta clasificación de residuos.
+
+Ante esta problemática, el presente proyecto busca implementar un sistema web y móvil que contribuya a mejorar la gestión de la recolección de residuos sólidos mediante herramientas tecnológicas modernas. El sistema permitirá fortalecer la interacción entre la ciudadanía y el servicio de limpieza pública a través de reportes, notificaciones y monitoreo en tiempo real, promoviendo una gestión más eficiente, organizada y sostenible.
+
+Asimismo, la incorporación de funcionalidades relacionadas con la clasificación de residuos y visualización de rutas permitirá fomentar mejores prácticas ambientales y generar una mayor participación ciudadana en el cuidado del entorno urbano.
+
+\vspace{0.1cm}
+
+\subsection{Tecnologías utilizadas}
+
+\subsubsection*{Lenguajes y Frameworks}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Flutter + Dart: framework principal para el desarrollo de la aplicación móvil y web multiplataforma (Android y Web).
+    \item React + Vite: framework utilizado para el desarrollo de la aplicación web administrativa.
+    \item Node.js + Express: framework para la construcción del backend y la API REST del sistema.
+    \item JavaScript: lenguaje utilizado en el backend con Node.js/Express y en la aplicación web con React.
+\end{itemize}
+
+\subsubsection*{Base de Datos y Almacenamiento}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Supabase: plataforma Backend-as-a-Service utilizada para la gestión de la base de datos PostgreSQL, autenticación de usuarios y almacenamiento de archivos (Storage).
+    \item PostgreSQL: motor de base de datos relacional utilizado a través de Supabase.
+\end{itemize}
+
+\subsubsection*{Automatización y Notificaciones}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item n8n: plataforma de automatización de flujos de trabajo, utilizada para la integración del bot de Telegram y el envío de notificaciones.
+    \item Telegram Bot: bot implementado mediante n8n para responder consultas de horarios y rutas a los ciudadanos.
+    \item Firebase Cloud Messaging (FCM): servicio encargado de la generación de tokens y del envío de notificaciones push hacia los dispositivos móviles.
+\end{itemize}
+
+\subsubsection*{Herramientas y Plataformas de Desarrollo y Despliegue}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Android Studio: entorno de desarrollo integrado para la aplicación Flutter en Android.
+    \item GitHub: plataforma de control de versiones y repositorio central del código fuente del proyecto.
+    \item Railway: plataforma de despliegue en la nube utilizada para alojar el backend (Node.js + Express) y la instancia de n8n en producción.
+    \item Vercel: plataforma de despliegue utilizada para publicar la aplicación web React + Vite en producción.
+    \item Canva: herramienta de diseño gráfico utilizada para la elaboración de interfaces y recursos visuales.
+    \item Rational Rose: herramienta utilizada para el modelado UML del sistema.
+    \item Librería Libre Maps: utilizada para la visualización de mapas interactivos en la aplicación.
+\end{itemize}
+
+\subsection{Roles del equipo Scrum}
+
+\subsubsection*{Product Owner}
+
+\textbf{Integrante B}
+
+Responsable de definir los requerimientos del sistema, priorizar las funcionalidades del proyecto y supervisar el cumplimiento de los objetivos establecidos. Además, participó en el desarrollo backend del sistema.
+
+\vspace{0.3cm}
+
+\subsubsection*{Scrum Master}
+
+\textbf{Integrante C}
+
+Encargado de coordinar las actividades del equipo de desarrollo, garantizar el cumplimiento de la metodología Scrum y facilitar la correcta organización de las tareas del proyecto. También participó en el desarrollo backend.
+
+\vspace{0.3cm}
+
+\subsubsection*{Developers}
+
+\textbf{Integrante A}
+
+Responsable del desarrollo frontend de la aplicación, diseño de interfaces y pruebas funcionales del sistema, asegurando la correcta experiencia de usuario y validación de funcionalidades.
+
+\newpage
+\subsection{Público objetivo}
+
+El sistema está orientado a tres grupos principales de usuarios:
+
+\subsubsection*{Ciudadanos}
+
+Habitantes de la ciudad que utilizan el servicio de recolección de residuos sólidos. A través de la aplicación móvil (Android), podrán consultar horarios y rutas de recolección según su ubicación, recibir notificaciones sobre la proximidad del camión recolector, reportar acumulaciones de basura o incidencias en tiempo real, y acceder a información sobre la clasificación correcta de residuos para fomentar el reciclaje.
+
+\subsubsection*{Personal operativo del servicio de limpieza}
+
+Trabajadores encargados de la recolección de residuos sólidos urbanos. El sistema les permite registrar el cumplimiento de rutas, gestionar incidencias reportadas por la ciudadanía y facilitar la comunicación con los administradores del servicio ante cancelaciones o interrupciones.
+
+\subsubsection*{Administradores del servicio de limpieza pública}
+
+Funcionarios o responsables de la gestión del servicio municipal de recolección. Mediante la plataforma web, podrán administrar usuarios, definir y monitorear rutas de recolección, visualizar el cumplimiento de rutas, consultar reportes sobre residuos recolectados por zona y gestionar los avisos de cancelación o modificación del servicio.
+
+\vspace{1cm}
+\section{Historias de Usuario}
+
+\renewcommand{\arraystretch}{1.6}
+\begin{longtable}{|p{0.8cm}|p{5.5cm}|p{6.5cm}|}
+\hline
+\textbf{ID} & \textbf{Historia de Usuario} & \textbf{Criterios de Aceptación} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{ID} & \textbf{Historia de Usuario} & \textbf{Criterios de Aceptación} \\
+\hline
+\endhead
+
+HU1 &
+Como ciudadano, quiero iniciar sesión en el sistema para acceder a las funcionalidades y servicios disponibles de la aplicación. &
+\begin{itemize}[leftmargin=0.4cm, topsep=0pt, itemsep=0pt, parsep=0pt]
+    \item El usuario puede ingresar su correo y contraseña.
+    \item El sistema valida las credenciales ingresadas.
+    \item El usuario accede correctamente al sistema al iniciar sesión.
+\end{itemize} \\
+\hline
+
+HU2 &
+Como administrador, quiero gestionar usuarios para controlar el acceso y administración del sistema. &
+\begin{itemize}[leftmargin=0.4cm, topsep=0pt, itemsep=0pt, parsep=0pt]
+    \item El administrador puede crear usuarios.
+    \item El administrador puede editar información de usuarios.
+    \item El administrador puede eliminar usuarios.
+\end{itemize} \\
+\hline
+
+HU3 &
+Como ciudadano, quiero consultar los horarios y rutas de recolección para sacar mis residuos en el momento adecuado. &
+\begin{itemize}[leftmargin=0.4cm, topsep=0pt, itemsep=0pt, parsep=0pt]
+    \item El sistema muestra horarios según la zona.
+    \item El sistema muestra las rutas disponibles.
+    \item La información se actualiza correctamente.
+\end{itemize} \\
+\hline
+
+HU4 &
+Como ciudadano, quiero reportar sitios con acumulación de basura para informar problemas de limpieza en mi comunidad. &
+\begin{itemize}[leftmargin=0.4cm, topsep=0pt, itemsep=0pt, parsep=0pt]
+    \item El ciudadano puede registrar un reporte.
+    \item El reporte puede incluir ubicación y descripción.
+    \item El administrador puede visualizar los reportes registrados.
+\end{itemize} \\
+\hline
+
+HU5 &
+Como administrador, quiero visualizar los reportes registrados para tomar acciones sobre las incidencias reportadas. &
+\begin{itemize}[leftmargin=0.4cm, topsep=0pt, itemsep=0pt, parsep=0pt]
+    \item El sistema lista todos los reportes.
+    \item El administrador puede filtrar reportes.
+    \item Cada reporte muestra fecha y ubicación.
+\end{itemize} \\
+\hline
+
+HU6 &
+Como ciudadano, quiero reportar malos trabajos del servicio de recolección para informar incumplimientos o deficiencias. &
+\begin{itemize}[leftmargin=0.4cm, topsep=0pt, itemsep=0pt, parsep=0pt]
+    \item El ciudadano puede registrar quejas.
+    \item El sistema almacena la descripción del problema.
+    \item El administrador puede revisar las quejas registradas.
+\end{itemize} \\
+\hline
+
+HU7 &
+Como administrador, quiero conocer la ubicación del camión recolector para monitorear el servicio en tiempo real. &
+\begin{itemize}[leftmargin=0.4cm, topsep=0pt, itemsep=0pt, parsep=0pt]
+    \item El sistema muestra la ubicación actual del camión.
+    \item La ubicación se actualiza automáticamente.
+    \item El administrador puede visualizar el camión en un mapa.
+\end{itemize} \\
+\hline
+
+HU8 &
+Como administrador, quiero visualizar el recorrido del camión recolector para verificar el cumplimiento de la ruta asignada. &
+\begin{itemize}[leftmargin=0.4cm, topsep=0pt, itemsep=0pt, parsep=0pt]
+    \item El sistema registra el recorrido realizado.
+    \item El administrador puede visualizar la ruta en un mapa.
+    \item El sistema almacena el historial de recorridos.
+\end{itemize} \\
+\hline
+
+HU9 &
+Como ciudadano, quiero clasificar los residuos en orgánicos, reciclables y tecnológicos para contribuir al manejo adecuado de la basura. &
+\begin{itemize}[leftmargin=0.4cm, topsep=0pt, itemsep=0pt, parsep=0pt]
+    \item El sistema muestra las categorías de residuos.
+    \item El usuario puede identificar cada tipo de residuo.
+    \item La clasificación es clara y comprensible.
+\end{itemize} \\
+\hline
+
+HU10 &
+Como administrador, quiero visualizar los residuos recolectados por zona para analizar la cantidad de basura recolectada en cada sector. &
+\begin{itemize}[leftmargin=0.4cm, topsep=0pt, itemsep=0pt, parsep=0pt]
+    \item El sistema muestra estadísticas por zona.
+    \item El administrador puede consultar cantidades recolectadas.
+    \item Los datos se actualizan correctamente.
+\end{itemize} \\
+\hline
+
+HU11 &
+Como administrador, quiero verificar el cumplimiento de las rutas de recolección para asegurar que el servicio se realice correctamente. &
+\begin{itemize}[leftmargin=0.4cm, topsep=0pt, itemsep=0pt, parsep=0pt]
+    \item El sistema muestra rutas completadas.
+    \item El administrador puede identificar incumplimientos.
+    \item El sistema almacena registros históricos.
+\end{itemize} \\
+\hline
+
+HU12 &
+Como ciudadano, quiero recibir notificaciones cuando el recolector esté cerca para sacar mi basura a tiempo. &
+\begin{itemize}[leftmargin=0.4cm, topsep=0pt, itemsep=0pt, parsep=0pt]
+    \item El sistema envía notificaciones automáticas.
+    \item El ciudadano recibe alertas antes de la llegada del camión.
+    \item Las notificaciones corresponden a la zona del usuario.
+\end{itemize} \\
+\hline
+
+HU13 &
+Como ciudadano, quiero recibir avisos sobre cancelaciones del servicio para mantenerme informado sobre cambios en la recolección. &
+\begin{itemize}[leftmargin=0.4cm, topsep=0pt, itemsep=0pt, parsep=0pt]
+    \item El sistema muestra avisos de cancelación.
+    \item El ciudadano recibe notificaciones sobre cambios en el servicio.
+    \item Las cancelaciones incluyen fecha y motivo.
+\end{itemize} \\
+\hline
+\end{longtable}
+% Definición de colores para prioridades
+\definecolor{colorAlta}{RGB}{255, 102, 102}      % Rojo suave - Prioridad Alta
+\definecolor{colorMedia}{RGB}{255, 204, 102}     % Amarillo/naranja suave - Prioridad Media
+\definecolor{colorBaja}{RGB}{102, 204, 102}      % Verde suave - Prioridad Baja
+\definecolor{colorAltaText}{RGB}{139, 0, 0}      % Texto rojo oscuro
+\definecolor{colorMediaText}{RGB}{133, 87, 0}    % Texto naranja oscuro
+\definecolor{colorBajaText}{RGB}{0, 100, 0}      % Texto verde oscuro
+
+\newpage
+\section{Product Backlog Inicial}
+
+\renewcommand{\arraystretch}{1.5}
+\begin{longtable}{|p{0.8cm}|p{7cm}|p{4cm}|}
+\hline
+\rowcolor{gray!30}
+\textbf{ID} & \textbf{Historia de Usuario} & \textbf{Prioridad} \\
+\hline
+\endfirsthead
+
+\hline
+\rowcolor{gray!30}
+\textbf{ID} & \textbf{Historia de Usuario} & \textbf{Prioridad} \\
+\hline
+\endhead
+
+HU1 &
+Inicio de sesión &
+\cellcolor{colorMedia}\textcolor{colorMediaText}{\textbf{Media}} \\
+\hline
+
+HU2 &
+Gestión de usuarios &
+\cellcolor{colorAlta}\textcolor{colorAltaText}{\textbf{Alta}} \\
+\hline
+
+HU3 &
+Consulta de horarios y rutas &
+\cellcolor{colorAlta}\textcolor{colorAltaText}{\textbf{Alta}} \\
+\hline
+
+HU4 &
+Reporte de acumulación de basura &
+\cellcolor{colorAlta}\textcolor{colorAltaText}{\textbf{Alta}} \\
+\hline
+
+HU5 &
+Visualización de reportes &
+\cellcolor{colorMedia}\textcolor{colorMediaText}{\textbf{Media}} \\
+\hline
+
+HU6 &
+Reporte de malos trabajos &
+\cellcolor{colorMedia}\textcolor{colorMediaText}{\textbf{Media}} \\
+\hline
+
+HU7 &
+Ubicación del camión &
+\cellcolor{colorAlta}\textcolor{colorAltaText}{\textbf{Alta}} \\
+\hline
+
+HU8 &
+Ruta del camión recolector &
+\cellcolor{colorBaja}\textcolor{colorBajaText}{\textbf{Baja}} \\
+\hline
+
+HU9 &
+Clasificación de residuos &
+\cellcolor{colorMedia}\textcolor{colorMediaText}{\textbf{Media}} \\
+\hline
+
+HU10 &
+Residuos recolectados por zona &
+\cellcolor{colorMedia}\textcolor{colorMediaText}{\textbf{Media}} \\
+\hline
+
+HU11 &
+Cumplimiento de rutas &
+\cellcolor{colorMedia}\textcolor{colorMediaText}{\textbf{Media}} \\
+\hline
+
+HU12 &
+Notificaciones de cercanía del recolector &
+\cellcolor{colorAlta}\textcolor{colorAltaText}{\textbf{Alta}} \\
+\hline
+
+HU13 &
+Avisos de cancelaciones del servicio &
+\cellcolor{colorMedia}\textcolor{colorMediaText}{\textbf{Media}} \\
+\hline
+
+\end{longtable}
+
+% Leyenda de colores
+\vspace{0.3cm}
+\noindent\textbf{Leyenda:} \quad
+\colorbox{colorAlta}{\textcolor{colorAltaText}{\textbf{Alta}}} \quad
+\colorbox{colorMedia}{\textcolor{colorMediaText}{\textbf{Media}}} \quad
+\colorbox{colorBaja}{\textcolor{colorBajaText}{\textbf{Baja}}}
+
+
+\section{Gestión de Sprints}
+
+\subsection{Sprints realizados}
+
+El desarrollo del proyecto se viene realizando mediante la metodología Scrum, permitiendo organizar las actividades en iteraciones progresivas orientadas al desarrollo incremental del sistema. Actualmente, el equipo se encuentra trabajando en el Sprint 1, enfocado en la definición de la arquitectura inicial del sistema, gestión de usuarios y estructura de datos.
+
+\vspace{0.5cm}
+
+\subsubsection*{Número total de sprints}
+
+Hasta la fecha se han considerado los siguientes sprints:
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Sprint 0 – Configuración e instalación del entorno de desarrollo.
+    \item Sprint 1 – Diseño inicial del sistema y gestión de usuarios (en desarrollo).
+\end{itemize}
+
+\vspace{0.5cm}
+
+\subsubsection*{Duración de cada sprint}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Sprint 0: 1 semana.
+    \item Sprint 1: Del 2 de mayo al 18 de mayo.
+\end{itemize}
+
+\vspace{0.5cm}
+
+\subsubsection*{Estado actual del proyecto}
+
+Actualmente el equipo se encuentra desarrollando el Sprint 1, en el cual se está realizando el análisis y diseño de la base de datos del sistema, evaluando la mejor estructura posible para la gestión de usuarios, reportes, rutas, horarios y notificaciones relacionadas con la recolección de residuos sólidos.
+
+Asimismo, durante esta etapa ya se cuenta con avances funcionales en el frontend del sistema, incluyendo una primera versión MVP (Minimum Viable Product) de la aplicación móvil. Esta versión preliminar permite visualizar el flujo básico de navegación de la aplicación y validar la interfaz propuesta para el usuario.
+
+La APK desarrollada para esta primera entrega incluye:
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Pantalla de inicio de sesión.
+    \item Pantalla principal de navegación.
+    \item Diseño inicial de la interfaz móvil.
+    \item Simulación de datos mediante información mock.
+\end{itemize}
+
+Los datos utilizados actualmente son simulados y no se encuentran conectados todavía a la base de datos final, debido a que la estructura de almacenamiento y relaciones del sistema continúan en fase de análisis y modelado.
+
+
+\subsubsection*{Entregables por sprint}
+
+\paragraph{Sprint 0}
+
+Durante el Sprint 0 se realizó la preparación del entorno de desarrollo y configuración inicial de las tecnologías necesarias para el proyecto.
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Instalación y configuración de Node.js.
+    \item Instalación de Flutter y Dart.
+    \item Configuración de PostgreSQL.
+    \item Instalación y configuración de Android Studio.
+    \item Configuración inicial de n8n.
+    \item Organización del repositorio y estructura base del proyecto.
+    \item Preparación de herramientas de diseño y modelado.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\paragraph{Sprint 1 (En desarrollo)}
+
+El Sprint 1 se encuentra actualmente en ejecución y está enfocado en la construcción de la base estructural del sistema.
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Diseño e implementación inicial de la base de datos.
+    \item Desarrollo del módulo de gestión de usuarios.
+    \item Implementación de funcionalidades administrativas.
+    \item Desarrollo de consultas relacionadas a horarios y rutas.
+    \item Construcción del frontend móvil.
+    \item Desarrollo de una APK MVP para validación inicial del sistema.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\subsubsection*{Actividades desarrolladas en el Sprint 1}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Gestión de usuarios.
+    \item Diseño e implementación de base de datos.
+    \item Funcionalidad: “Como administrador quiero poder gestionar usuarios”.
+    \item Funcionalidad: “Como ciudadano quiero saber el horario y rutas”.
+    \item Desarrollo de interfaces móviles iniciales.
+    \item Implementación de datos simulados para pruebas funcionales.
+\end{itemize}
+
+\section*{Link del GitHub}
+
+Tablero interno del proyecto.
+
+
+
+\section*{Link del Jira}
+
+\vspace{0.3cm}
+Repositorio del proyecto.
+
+\section{Desarrollo por Sprint}
+
+\clearpage
+\subsection{Sprint 0 – Configuración e Instalación del Entorno de Desarrollo}
+
+\subsubsection{Objetivo del sprint}
+
+Preparar completamente el entorno de trabajo y las herramientas tecnológicas necesarias para el desarrollo del proyecto, asegurando que todos los miembros del equipo cuenten con la misma configuración base para iniciar la fase de construcción del sistema.
+
+\subsubsection{Sprint planning}
+
+\textbf{Historias de usuario propuestas:}
+
+Ninguna historia de usuario fue asignada al Sprint 0, ya que este sprint estuvo enfocado exclusivamente en la configuración técnica del entorno.
+
+\textbf{Historias de usuario completadas:}
+
+Ninguna.
+
+\textbf{Tareas realizadas:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Instalación y configuración de Node.js en los equipos de desarrollo.
+    \item Instalación de Flutter y Dart para el desarrollo de la aplicación móvil.
+    \item Configuración de PostgreSQL como sistema gestor de base de datos.
+    \item Instalación y configuración de Android Studio.
+    \item Configuración inicial de n8n para automatizaciones futuras.
+    \item Organización del repositorio en GitHub y estructura base del proyecto.
+    \item Preparación de herramientas de diseño (Canva) y modelado UML (Rational Rose).
+    \item Configuración del tablero Scrum en Jira para el seguimiento de sprints.
+\end{itemize}
+
+\subsubsection{Resultados y entregables}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Entorno de desarrollo completamente funcional en los equipos del equipo.
+    \item Repositorio GitHub creado y estructurado.
+    \item Tablero Jira configurado con el backlog inicial.
+    \item Documentación de configuración generada.
+\end{itemize}
+
+\subsubsection{Capturas del sistema en esta etapa}
+
+\textit{En esta etapa no existen capturas del sistema debido a que aún no se había iniciado el desarrollo de la aplicación.}
+
+\subsubsection{Diagramas UML generados en este sprint}
+
+\textit{No se generaron diagramas UML en el Sprint 0, ya que el enfoque fue exclusivamente en la configuración del entorno.}
+
+\subsubsection{Daily Scrums}
+
+Durante el Sprint 0, las reuniones diarias se enfocaron en verificar el avance de la instalación de herramientas y resolver problemas de compatibilidad entre los diferentes sistemas operativos de los equipos de desarrollo.
+
+\subsubsection{Sprint Review}
+
+\textbf{¿Qué se logró?}
+
+Se completó exitosamente la configuración del entorno de desarrollo en todos los equipos del proyecto. Todas las herramientas quedaron instaladas y operativas, incluyendo Node.js, Flutter, PostgreSQL, Android Studio, n8n, Jira y GitHub.
+
+\textbf{Feedback recibido:}
+
+El equipo manifestó que la fase de configuración fue adecuada y que se contaba con todo lo necesario para iniciar el Sprint 1.
+
+\subsubsection{Sprint Retrospective}
+
+\textbf{Mejoras aplicadas al proceso:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Se identificó que la instalación de Flutter en equipos con Windows demandó más tiempo del esperado.
+    \item Se acordó que a partir del Sprint 1 se utilizarán ramas feature en GitHub.
+    \item Se definió que las daily scrums se realizarán diariamente a las 9:00 a.m.
+\end{itemize}
+
+\clearpage
+\vspace{1cm}
+
+\subsection{Sprint 1 – Gestión de Usuarios, Autenticación y Consulta de Horarios}
+
+\subsubsection{Objetivo del sprint}
+
+Implementar el módulo completo de gestión de usuarios del sistema, incluyendo la autenticación segura, el diseño de la base de datos, y la funcionalidad de consulta de horarios y rutas de recolección mediante interfaz web y bot de Telegram.
+
+\subsubsection{Sprint planning}
+
+\textbf{Historias de usuario propuestas:}
+
+\begin{longtable}{|p{1cm}|p{8cm}|p{3cm}|}
+\hline
+\textbf{ID} & \textbf{Historia de Usuario} & \textbf{Prioridad} \\
+\hline
+HU1 & Como ciudadano, quiero iniciar sesión en el sistema para acceder a las funcionalidades disponibles. & Media \\
+\hline
+HU2 & Como administrador, quiero gestionar usuarios para controlar el acceso y administración del sistema. & Alta \\
+\hline
+HU3 & Como ciudadano, quiero saber el horario y rutas de recolección para sacar mis residuos en el momento adecuado. & Alta \\
+\hline
+\end{longtable}
+
+\subsubsection{Historias de usuario completadas}
+
+\begin{longtable}{|p{1cm}|p{8cm}|p{3cm}|}
+\hline
+\textbf{ID} & \textbf{Historia de Usuario} & \textbf{Estado} \\
+\hline
+HU1 & Inicio de sesión para ciudadanos & Completada \\
+\hline
+HU2 & Gestión de usuarios (administradores y ciudadanos) & Completada \\
+\hline
+HU3 & Consulta de horarios y rutas de recolección & Completada \\
+\hline
+\end{longtable}
+
+\subsubsection{Tareas realizadas}
+
+\paragraph{Historia de Usuario 1: Inicio de sesión para ciudadanos (HU1)}
+
+\subparagraph{Tarea 1.1: Crear un login para ciudadanos}
+
+\textbf{Descripción:} Desarrollo de pantalla de inicio de sesión en la aplicación móvil para que los ciudadanos puedan acceder al sistema con sus credenciales. La interfaz incluye campos de correo electrónico, contraseña, opción de recuperación de contraseña y enlace para registro de nueva cuenta.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item La pantalla de login debe mostrar los campos de correo electrónico y contraseña.
+    \item El sistema debe validar que los campos no estén vacíos antes de enviar la solicitud.
+    \item Al ingresar credenciales correctas, el usuario debe ser redirigido a la pantalla principal de la aplicación.
+\end{itemize}
+
+\subparagraph{Tarea 1.2: Crear una web para administradores y ciudadanos}
+
+\textbf{Descripción:} Desarrollo de una plataforma web responsiva que permite a los administradores gestionar el sistema y a los ciudadanos consultar su perfil y horarios de recolección. La interfaz web será accesible desde cualquier navegador moderno.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item La plataforma web debe ser accesible desde cualquier navegador moderno (Chrome, Firefox, Edge).
+    \item El diseño debe ser responsivo y adaptarse a diferentes tamaños de pantalla (escritorio, tablet, móvil).
+    \item Los administradores deben poder acceder a todas las funcionalidades de gestión a través de la interfaz web.
+\end{itemize}
+
+\subparagraph{Tarea 1.3: Autenticar usuario}
+
+\textbf{Descripción:} Implementación de un sistema de autenticación robusto considerando las siguientes medidas de seguridad modernas:
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Uso de hash seguro de contraseñas mediante BCrypt.
+    \item Implementación de autenticación basada en JWT (JSON Web Token).
+    \item Implementación de expiración de sesión/token.
+    \item Validación de datos y credenciales en backend.
+    \item Manejo seguro y personalizado de errores, evitando exponer errores internos de base de datos o del servidor.
+\end{itemize}
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Las contraseñas deben almacenarse en la base de datos utilizando el algoritmo BCrypt.
+    \item El sistema debe generar un JWT válido al iniciar sesión correctamente.
+    \item El token JWT debe tener un tiempo de expiración configurable (ejemplo: 24 horas).
+    \item El backend debe validar todas las credenciales y datos de entrada antes de procesarlos.
+    \item Los mensajes de error no deben exponer información interna de la base de datos o del servidor.
+\end{itemize}
+
+\paragraph{Tarea 2: Diseñar e implementar Base de Datos}
+
+\textbf{Descripción:} Diseño del modelo entidad-relación para la gestión de usuarios, roles, horarios y rutas de recolección. Implementación del esquema en PostgreSQL con las tablas necesarias para el correcto funcionamiento del sistema.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item La base de datos debe incluir las tablas: \texttt{usuarios}, \texttt{roles}, \texttt{zonas}, \texttt{horarios} y \texttt{rutas}.
+    \item Las relaciones entre tablas deben estar correctamente definidas mediante claves foráneas.
+    \item El esquema debe permitir la escalabilidad para agregar nuevas funcionalidades en el futuro.
+\end{itemize}
+
+\textbf{Diagramas UML:}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{casouso.png}
+    \caption{Diagrama de casos de uso - Autenticación y Base de Datos}
+    \label{fig:casos_uso_hu1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{clases.png}
+    \caption{Diagrama de clases - Modelo de datos del sistema}
+    \label{fig:clases_hu1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{secuencia.png}
+    \caption{Diagrama de secuencia - Proceso de autenticación JWT}
+    \label{fig:secuencia_hu1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{actividad.png}
+    \caption{Diagrama de actividades - Flujo de inicio de sesión}
+    \label{fig:actividades_hu1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{componenetes.png}
+    \caption{Diagrama de componentes - Arquitectura del sistema de autenticación}
+    \label{fig:componentes_hu1}
+\end{figure}
+
+\paragraph{Historia de Usuario 2: Gestión de usuarios (HU2)}
+
+\subparagraph{Tarea 2.1: Poder dar de baja a usuarios}
+
+\textbf{Descripción:} Implementar funcionalidad que permita al administrador desactivar o eliminar usuarios del sistema, ya sea por inactividad, solicitud del usuario o incumplimiento de políticas de uso.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El administrador debe poder deshabilitar un usuario desde el panel administrativo.
+    \item Al deshabilitar un usuario, este no debe poder iniciar sesión en el sistema.
+    \item El sistema debe permitir rehabilitar un usuario previamente deshabilitado.
+\end{itemize}
+
+\subparagraph{Tarea 2.2: Crear frontend para ver usuarios}
+
+\textbf{Descripción:} Desarrollo de una interfaz en la plataforma web que permita al administrador visualizar el listado completo de usuarios registrados, con opciones de filtrado, búsqueda y acciones de edición o eliminación.
+
+\textbf{Requisitos funcionales:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Debe poder filtrarse por fechas.
+    \item Debe poder filtrarse por roles.
+    \item Debe tener la opción para deshabilitar usuarios.
+\end{itemize}
+
+\textbf{Formato esperado de los datos recibidos:}
+
+\begin{lstlisting}[language=JSON, caption={Formato de respuesta para listado de usuarios}]
+{
+  "usuarios": [
+    {
+      "id_usuario": 1,
+      "nombre": "Usuario",
+      "apellido": "Ejemplo",
+      "correo": "usuario@example.invalid",
+      "telefono": "000000000",
+      "estado": true,
+      "rol": {
+        "id_rol": 1,
+        "nombre": "ADMIN"
+      },
+      "zona": {
+        "id_zona": 1,
+        "nombre": "Wanchaq"
+      },
+      "fecha_registro": "2026-06-08T10:30:00"
+    }
+  ]
+}
+\end{lstlisting}
+
+\textbf{Formato esperado para deshabilitar usuarios:}
+
+\begin{lstlisting}[language=JSON, caption={Formato de solicitud para deshabilitar usuario}]
+{
+  "id_usuario": 1
+}
+\end{lstlisting}
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item La interfaz debe mostrar correctamente el listado de usuarios con todos los campos especificados.
+    \item El administrador debe poder filtrar usuarios por rango de fechas de registro.
+    \item El administrador debe poder filtrar usuarios por rol (ADMIN, CIUDADANO, OPERARIO).
+    \item Cada usuario debe tener un botón o switch para deshabilitarlo.
+    \item Al deshabilitar un usuario, el sistema debe enviar el payload con el \texttt{id\_usuario} al backend.
+\end{itemize}
+
+\textbf{Diagramas UML:}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{uso2.png}
+    \caption{Diagrama de casos de uso - Gestión de usuarios}
+    \label{fig:casos_uso_hu2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{clases2.png}
+    \caption{Diagrama de clases - Gestión de usuarios y roles}
+    \label{fig:clases_hu2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{secuencia2.png}
+    \caption{Diagrama de secuencia - Deshabilitar usuario}
+    \label{fig:secuencia_hu2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{actividad2.png}
+    \caption{Diagrama de actividades - Flujo de deshabilitación de usuario}
+    \label{fig:actividades_hu2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{componentes2.png}
+    \caption{Diagrama de componentes - Panel de administración de usuarios}
+    \label{fig:componentes_hu2}
+\end{figure}
+
+\paragraph{Historia de Usuario 3: Consulta de horarios y rutas (HU3)}
+
+\textbf{Descripción general:} El ciudadano debe poder conocer los horarios de recolección de residuos según su zona de ubicación.
+
+\textbf{Criterios de aceptación generales:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Se debe crear la interfaz para hacer preguntas desde la web.
+    \item Se debe tener un bot en Telegram para las respuestas sobre los horarios.
+    \item Se debe generar un endpoint para las respuestas automatizadas.
+\end{itemize}
+
+\subparagraph{Tarea 3.1: Crear interfaz para hacer preguntas desde la web}
+
+\textbf{Descripción:} Implementar una sección en la plataforma web donde los ciudadanos puedan ingresar su dirección o zona y obtener información sobre los horarios de recolección de residuos correspondientes a su ubicación.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item La interfaz debe incluir un campo de texto para ingresar la dirección o zona.
+    \item Al enviar la consulta, el sistema debe mostrar el horario de recolección correspondiente.
+    \item Si la zona no es válida, el sistema debe mostrar un mensaje de error indicando que no se encontraron horarios.
+\end{itemize}
+
+\subparagraph{Tarea 3.2: Implementar bot en Telegram para respuestas sobre horarios}
+
+\textbf{Descripción:} Desarrollar un bot en Telegram utilizando n8n como herramienta de automatización. El bot deberá recibir mensajes de los usuarios con consultas sobre horarios y rutas, procesar la solicitud y responder con la información correspondiente según la zona del usuario.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El bot debe estar registrado y activo en Telegram.
+    \item El bot debe responder automáticamente a los mensajes de los usuarios con los horarios de recolección según la zona indicada.
+    \item El flujo de automatización debe estar configurado correctamente en n8n.
+\end{itemize}
+
+\subparagraph{Tarea 3.3: Generar endpoint para respuestas automatizadas}
+
+\textbf{Descripción:} Crear un endpoint en el backend (Node.js) que reciba solicitudes de consulta de horarios y rutas, procese la información y retorne la respuesta en formato JSON para ser consumida por el bot de Telegram y la interfaz web.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El endpoint debe recibir como parámetro la zona o dirección del usuario.
+    \item El endpoint debe retornar el horario de recolección correspondiente en formato JSON.
+    \item El endpoint debe manejar correctamente consultas de zonas no registradas, retornando un mensaje adecuado.
+\end{itemize}
+
+\textbf{Nota:} Esta historia de usuario no cuenta con diagramas UML adicionales, ya que los diagramas generales del sistema presentados en HU1 cubren la arquitectura base para la consulta de horarios. Los diagramas específicos de interacción con el bot de Telegram y la interfaz web se encuentran en la sección de Diseño y Arquitectura del Sistema.
+
+\subsubsection{Resultados y entregables}
+
+\textbf{Entregables del Sprint 1:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Base de datos funcional:} Esquema inicial de PostgreSQL con tablas de \texttt{usuarios}, \texttt{roles}, \texttt{zonas}, \texttt{horarios} y \texttt{rutas}.
+    
+    \item \textbf{API de autenticación:} Endpoints desarrollados en Node.js para registro, inicio de sesión (JWT con BCrypt), validación de tokens y cierre de sesión.
+    
+    \item \textbf{Aplicación móvil (MVP):} APK funcional con pantalla de inicio de sesión y navegación básica post-autenticación.
+    
+    \item \textbf{Plataforma web:} Panel administrativo para gestión de usuarios (listar, filtrar por fechas y roles, crear, editar, deshabilitar).
+    
+    \item \textbf{Bot de Telegram:} Bot configurado con n8n para consultas de horarios y rutas.
+    
+    \item \textbf{Endpoint de horarios:} API para consulta automatizada de horarios de recolección.
+\end{itemize}
+
+\subsubsection{Daily Scrums}
+
+Durante el Sprint 1, se realizaron reuniones diarias de seguimiento con una duración aproximada de 15 minutos. Debido a compromisos laborales de los integrantes del equipo, las reuniones se llevaron a cabo en horarios de tarde y fines de semana, donde cada miembro reportó avances, impedimentos y plan de trabajo del día.
+
+\subsubsection{Sprint Retrospective}
+
+\textbf{Mejoras aplicadas al proceso:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Se mejoró la comunicación entre el equipo de backend y frontend mediante reuniones de coordinación adicionales.
+    \item Se implementaron pruebas tempranas de integración para detectar errores antes del final del sprint.
+    \item Se documentaron los endpoints de la API para facilitar el consumo desde el frontend y el bot de Telegram.
+\end{itemize}
+
+\clearpage
+\subsection{Sprint 2 – Reporte de Acumulación de Basura y Visualización de Reportes}
+
+\subsubsection{Objetivo del sprint}
+
+Implementar el módulo de reporte de acumulación de basura para ciudadanos y el módulo de visualización de reportes para administradores, permitiendo el registro de incidencias con ubicación geográfica y fotografías, así como su posterior gestión.
+
+\subsubsection{Sprint planning}
+
+\textbf{Historias de usuario propuestas:}
+
+\begin{longtable}{|p{1cm}|p{8cm}|p{3cm}|}
+\hline
+\textbf{ID} & \textbf{Historia de Usuario} & \textbf{Prioridad} \\
+\hline
+HU4 & Como ciudadano, quiero reportar sitios con acumulación de basura para informar problemas de limpieza en mi comunidad. & Alta \\
+\hline
+HU5 & Como administrador, quiero visualizar los reportes registrados para tomar acciones sobre las incidencias reportadas. & Alta \\
+\hline
+\end{longtable}
+
+\subsubsection{Historias de usuario completadas}
+
+\begin{longtable}{|p{1cm}|p{8cm}|p{3cm}|}
+\hline
+\textbf{ID} & \textbf{Historia de Usuario} & \textbf{Estado} \\
+\hline
+HU4 & Reporte de acumulación de basura & Completado \\
+\hline
+HU5 & Visualización de reportes & Completado \\
+\hline
+\end{longtable}
+
+\subsubsection{Tareas realizadas}
+
+\paragraph{Historia de Usuario 1: Reporte de acumulación de basura (HU4)}
+
+\textbf{Descripción:} El ciudadano debe ser capaz de reportar sitios con acumulación de desperdicios a través de la aplicación móvil, proporcionando información detallada de la incidencia.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Se debe implementar una interfaz para el reporte de desperdicios que permita subir descripción, distrito, ubicación geográfica y fotografía.
+    \item El sistema debe permitir enviar el reporte correctamente al backend.
+    \item El sistema debe confirmar que el reporte fue registrado exitosamente.
+\end{itemize}
+
+\subparagraph{Subtask 1.1: Implementar interfaz para reporte de desperdicios}
+
+\textbf{Descripción:} Implementar una interfaz en la aplicación móvil para el registro de reportes de desperdicios que permita ingresar descripción, distrito, ubicación geográfica (latitud y longitud) y adjuntar una fotografía. La información deberá enviarse mediante una solicitud HTTP POST al backend, incluyendo la URL de la imagen almacenada en Supabase Storage.
+
+\textbf{Formato esperado del payload:}
+
+\begin{lstlisting}[language=JSON, caption={Formato del payload para reporte de basura}]
+{
+  "descripcion": "Acumulación de basura en vía pública",
+  "distrito": "Santiago",
+  "latitud": -13.53195,
+  "longitud": -71.96746,
+  "foto_url": "https://example.invalid"
+}
+\end{lstlisting}
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item La interfaz debe permitir ingresar una descripción del reporte (campo obligatorio).
+    \item La interfaz debe permitir seleccionar el distrito desde un listado predefinido.
+    \item La interfaz debe obtener automáticamente la ubicación geográfica mediante GPS.
+    \item La interfaz debe permitir adjuntar una fotografía desde la galería o cámara.
+    \item La imagen debe almacenarse en Supabase Storage y generar una URL accesible.
+    \item El sistema debe validar que los campos obligatorios no estén vacíos antes de enviar.
+    \item El backend debe recibir el payload con la estructura definida.
+    \item Debe mostrarse un mensaje de éxito o error luego del envío del reporte.
+\end{itemize}
+
+\paragraph{Historia de Usuario 2: Visualización de reportes (HU5)}
+
+\textbf{Descripción:} Como administrador, quiero visualizar los reportes de acumulación de basura registrados por los ciudadanos en el panel de administración web, para realizar el seguimiento y gestión de los incidentes reportados.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El sistema debe mostrar una lista de todos los reportes registrados.
+    \item Cada reporte debe mostrar descripción, distrito, ubicación geográfica, fotografía y fecha de registro.
+    \item El administrador debe poder visualizar la fotografía asociada a cada reporte.
+    \item El sistema debe permitir identificar la ubicación del reporte mediante un mapa interactivo.
+    \item Los reportes deben obtenerse correctamente desde el backend mediante una solicitud GET.
+    \item Debe mostrarse un mensaje adecuado en caso de error o ausencia de reportes.
+\end{itemize}
+
+\subparagraph{Subtask 2.1: Implementar endpoint backend para consulta de reportes}
+
+\textbf{Descripción:} Implementar un endpoint en el backend encargado de obtener y retornar la lista de reportes de acumulación de basura registrados en el sistema, consultando desde la base de datos PostgreSQL.
+
+\textbf{Formato esperado de la respuesta:}
+
+\begin{lstlisting}[language=JSON, caption={Formato de respuesta del endpoint de reportes}]
+[
+  {
+    "id": 1,
+    "descripcion": "Acumulación de basura en vía pública",
+    "distrito": "Santiago",
+    "latitud": -13.53195,
+    "longitud": -71.96746,
+    "foto_url": "https://example.invalid",
+    "fecha_registro": "2026-06-10T15:30:00"
+  }
+]
+\end{lstlisting}
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El backend debe exponer un endpoint HTTP GET en la ruta \texttt{/api/reportes}.
+    \item El endpoint debe retornar la lista completa de reportes registrados en formato JSON.
+    \item Cada reporte debe incluir: id, descripción, distrito, latitud, longitud, foto\_url y fecha\_registro.
+    \item El endpoint debe retornar código HTTP 200 en caso de éxito.
+    \item El endpoint debe retornar código HTTP 500 con mensaje de error genérico en caso de fallo.
+\end{itemize}
+
+\subparagraph{Subtask 2.2: Manejo de errores en consulta de reportes}
+
+\textbf{Descripción:} El sistema debe manejar correctamente errores de consulta o conexión con la base de datos, retornando mensajes de error apropiados sin exponer información interna del servidor.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Los errores de conexión a la base de datos deben retornar un mensaje genérico.
+    \item No se deben exponer detalles técnicos (stack traces, nombres de tablas, etc.).
+    \item Los errores de consulta deben ser registrados en logs internos del servidor.
+    \item El cliente debe recibir un mensaje claro como "Error al obtener los reportes".
+\end{itemize}
+
+\subparagraph{Subtask 2.3: Implementar interfaz de visualización de reportes}
+
+\textbf{Descripción:} Implementar una interfaz en el panel de administración web para que el administrador pueda visualizar la lista de reportes de acumulación de basura registrados en el sistema, con todos sus detalles y un mapa de ubicación.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item La interfaz debe mostrar la lista de reportes en formato de tarjetas o tabla.
+    \item Cada reporte debe visualizar: descripción, distrito, ubicación (lat/long), fotografía y fecha de registro.
+    \item La interfaz debe permitir visualizar la fotografía en tamaño completo al hacer clic.
+    \item El sistema debe mostrar un mensaje "No hay reportes registrados" cuando no existan.
+    \item La interfaz debe ser completamente responsiva (mobile-first).
+    \item Los reportes deben estar ordenados por fecha de registro (más recientes primero).
+\end{itemize}
+
+\subparagraph{Subtask 2.4: Implementar consumo de API para listado de reportes}
+
+\textbf{Descripción:} Implementar la lógica de consumo de la API para obtener y mostrar los reportes de acumulación de basura desde el backend en el panel de administración.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El sistema debe consumir correctamente el endpoint \texttt{GET /api/reportes}.
+    \item La información obtenida debe mostrarse correctamente en la interfaz.
+    \item El sistema debe manejar respuestas exitosas (200) y errores (500).
+    \item Debe mostrarse un indicador de carga mientras se obtiene la información.
+    \item El sistema debe actualizar la lista cuando se obtengan nuevos reportes.
+    \item El sistema debe manejar correctamente el caso de respuesta vacía.
+\end{itemize}
+
+\subsubsection{Resultados y entregables}
+
+\textbf{Entregables del Sprint 2:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Interfaz de reporte de basura:} Pantalla en la aplicación móvil para registrar incidencias con descripción, distrito, geolocalización y fotografía. Validaciones implementadas en frontend.
+    
+    \item \textbf{Endpoint de reportes (POST):} API \texttt{POST /api/reportes} para recibir y almacenar reportes de acumulación de basura en la base de datos con todos los campos requeridos.
+    
+    \item \textbf{Endpoint de consulta de reportes (GET):} API \texttt{GET /api/reportes} para obtener la lista completa de reportes registrados con todos sus detalles.
+    
+    \item \textbf{Panel de visualización de reportes:} Interfaz web responsiva para administradores donde puedan ver todos los reportes con sus detalles, fotografías y ubicación en mapa.
+    
+    \item \textbf{Sistema de almacenamiento de imágenes:} Integración con Supabase Storage para almacenar las fotografías adjuntas a los reportes y generar URLs públicas accesibles.
+    
+    \item \textbf{Manejo de errores:} Sistema robusto de manejo de errores tanto en frontend como en backend, sin exponer información sensible.
+\end{itemize}
+
+
+
+\subsubsection{Diagramas UML generados en este sprint}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{s1.png}
+    \caption{Diagrama de casos de uso - Módulo de reportes y visualización}
+    \label{fig:casos_uso_sprint2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{s2.png}
+    \caption{Diagrama de clases - Modelo de reportes y administración}
+    \label{fig:clases_sprint2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{s3.png}
+    \caption{Diagrama de secuencia - Creación y consulta de reportes}
+    \label{fig:secuencia_sprint2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{s4.png}
+    \caption{Diagrama de actividades - Proceso de reporte y visualización}
+    \label{fig:actividades_sprint2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{s5.png}
+    \caption{Diagrama de componentes - Arquitectura del módulo de reportes}
+    \label{fig:componentes_sprint2}
+\end{figure}
+
+\subsubsection{Daily Scrums}
+
+Durante el Sprint 2, se realizaron reuniones diarias de seguimiento con una duración aproximada de 15 minutos para coordinar el desarrollo del módulo de reportes, la integración con Supabase Storage para el almacenamiento de imágenes y la implementación del panel de visualización en la web. Debido a los compromisos laborales de los integrantes del equipo, las reuniones se llevaron a cabo en horarios de tarde y fines de semana, donde cada miembro reportó avances, impedimentos y plan de trabajo del día.
+
+\textbf{Principales acuerdos y decisiones:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Se decidió utilizar Supabase Storage para el almacenamiento de imágenes de los reportes.
+    \item Se acordó que la ubicación geográfica se obtendría automáticamente mediante el GPS del dispositivo.
+    \item Se definió que los reportes se ordenarían por fecha de registro descendente.
+    \item Se estableció que el panel de administración sería responsivo con enfoque mobile-first.
+\end{itemize}
+
+\textbf{Principales acuerdos y decisiones:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Se decidió utilizar Supabase Storage para el almacenamiento de imágenes de los reportes.
+    \item Se acordó que la ubicación geográfica se obtendría automáticamente mediante el GPS del dispositivo.
+    \item Se definió que los reportes se ordenarían por fecha de registro descendente.
+    \item Se estableció que el panel de administración sería responsivo con enfoque mobile-first.
+\end{itemize}
+
+\subsubsection{Sprint Review}
+
+\textbf{¿Qué se logró?}
+
+Se completaron exitosamente las funcionalidades de reporte de acumulación de basura, permitiendo a los ciudadanos registrar incidencias con descripción, distrito, ubicación geográfica y fotografía a través de la aplicación móvil. Los administradores pueden visualizar todos los reportes en un panel web con todos los detalles, fotografías y ubicación en mapa. Se implementaron los endpoints \texttt{POST /api/reportes} y \texttt{GET /api/reportes} con manejo de errores apropiado.
+
+
+
+\subsubsection{Sprint Retrospective}
+
+\textbf{Mejoras aplicadas al proceso:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Se automatizó el proceso de despliegue del backend mediante CI/CD para agilizar las pruebas.
+    \item Se mejoró la validación de datos en el frontend antes de enviar al backend.
+    \item Se implementó paginación en la lista de reportes para mejorar el rendimiento.
+    \item Se estableció un estándar para el manejo de errores en ambos lados (frontend y backend).
+    \item Se mejoró la comunicación entre los equipos de frontend y backend mediante documentación de API con OpenAPI/Swagger.
+\end{itemize}
+
+\subsection{Sprint 3 – Sistema de Notificaciones y Gestión de Cancelaciones}
+
+\subsubsection{Objetivo del sprint}
+
+Implementar el sistema de notificaciones para informar a los ciudadanos cuando la unidad recolectora se encuentre próxima a su ubicación, así como el módulo de consulta de cancelaciones de rutas o reprogramaciones del servicio.
+
+\subsubsection{Sprint planning}
+
+\textbf{Historias de usuario propuestas:}
+
+\begin{longtable}{|p{1cm}|p{8cm}|p{3cm}|}
+\hline
+\textbf{ID} & \textbf{Historia de Usuario} & \textbf{Prioridad} \\
+\hline
+HU6 & Como ciudadano, quiero recibir una notificación cuando el recolector esté cerca de mi ubicación para sacar mis residuos a tiempo. & Alta \\
+\hline
+HU7 & Como ciudadano, quiero consultar si existen cancelaciones o cambios en el servicio de recolección para estar informado oportunamente. & Alta \\
+\hline
+\end{longtable}
+
+\subsubsection{Historias de usuario completadas}
+
+\begin{longtable}{|p{1cm}|p{8cm}|p{3cm}|}
+\hline
+\textbf{ID} & \textbf{Historia de Usuario} & \textbf{Estado} \\
+\hline
+HU6 & Notificaciones por proximidad del recolector & Completado \\
+\hline
+HU7 & Consulta de cancelaciones del servicio & Completado \\
+\hline
+\end{longtable}
+
+\subsubsection{Tareas realizadas}
+
+\paragraph{Historia de Usuario 1: Notificaciones por proximidad (HU6)}
+
+\textbf{Descripción:} El ciudadano debe recibir una notificación automática cuando la unidad recolectora se encuentre próxima a su ubicación, permitiéndole prepararse para la entrega de sus residuos.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El sistema debe detectar cuando la unidad recolectora ingrese a la zona de cobertura del ciudadano.
+    \item Debe enviarse una notificación push al dispositivo móvil.
+    \item La notificación debe contener un mensaje informativo sobre la proximidad del recolector.
+    \item El sistema debe evitar el envío de notificaciones duplicadas.
+\end{itemize}
+
+\subparagraph{Subtask 1.1: Implementar servicio de notificaciones}
+
+\textbf{Descripción:} Implementar el servicio encargado de enviar notificaciones push utilizando Firebase Cloud Messaging (FCM), integrando el backend con la plataforma de mensajería.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El backend debe generar correctamente las notificaciones.
+    \item El sistema debe utilizar los FCM Token registrados por los dispositivos.
+    \item Debe enviarse la notificación únicamente a los ciudadanos cercanos.
+    \item El envío debe registrarse correctamente en el sistema.
+\end{itemize}
+
+\subparagraph{Subtask 1.2: Implementar geocercas}
+
+\textbf{Descripción:} Implementar el mecanismo de geocercas para identificar cuándo una unidad recolectora se encuentra dentro del radio de proximidad de los ciudadanos registrados.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El sistema debe calcular la distancia entre la unidad y los ciudadanos.
+    \item Debe definirse un radio de proximidad para activar la notificación.
+    \item El cálculo debe realizarse automáticamente al actualizar la ubicación del recolector.
+    \item El sistema debe evitar múltiples notificaciones para un mismo recorrido.
+\end{itemize}
+
+\paragraph{Historia de Usuario 2: Consulta de cancelaciones (HU7)}
+
+\textbf{Descripción:} El ciudadano debe poder consultar si una ruta de recolección fue cancelada o reprogramada debido a circunstancias excepcionales.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El sistema debe mostrar el estado actual del servicio.
+    \item Debe indicar cuando una ruta fue cancelada.
+    \item Debe informar reprogramaciones cuando existan.
+    \item La información debe obtenerse desde el backend.
+\end{itemize}
+
+\subparagraph{Subtask 2.1: Implementar endpoint para consulta de cancelaciones}
+
+\textbf{Descripción:} Implementar el endpoint encargado de consultar el estado de las rutas programadas y retornar si existe alguna cancelación o reprogramación.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El backend debe exponer un endpoint para consultar el estado de las rutas.
+    \item El endpoint debe retornar la información en formato JSON.
+    \item Debe manejar correctamente errores de consulta.
+    \item Debe responder con código HTTP 200 cuando la consulta sea exitosa.
+\end{itemize}
+
+\subparagraph{Subtask 2.2: Implementar interfaz de consulta}
+
+\textbf{Descripción:} Implementar la interfaz en la aplicación para mostrar al ciudadano las cancelaciones o cambios en el servicio de recolección.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item La aplicación debe mostrar claramente el estado del servicio.
+    \item Debe indicar la fecha de la reprogramación cuando corresponda.
+    \item Debe mostrar un mensaje cuando no existan cancelaciones.
+    \item La información debe actualizarse correctamente desde el backend.
+\end{itemize}
+
+\subsubsection{Resultados y entregables}
+
+\textbf{Entregables del Sprint 3:}
+
+\begin{itemize}[leftmargin=1.2cm]
+
+\item Sistema de geocercas para detectar la proximidad entre ciudadanos y unidades recolectoras.
+
+\item Integración con Firebase Cloud Messaging para el envío de notificaciones push.
+
+\item Servicio backend para el procesamiento y envío de notificaciones.
+
+\item Módulo de consulta de cancelaciones y reprogramaciones del servicio.
+
+\item Endpoint para consulta del estado de rutas.
+
+\item Integración entre backend, Supabase y Firebase para el manejo de notificaciones.
+
+\end{itemize}
+
+\subsubsection{Diagramas UML generados en este sprint}
+
+% Aquí se insertarán las figuras correspondientes
+
+\subsubsection{Daily Scrums}
+
+Durante el Sprint 3 se realizaron reuniones de seguimiento para coordinar la implementación del sistema de notificaciones y el módulo de consulta de cancelaciones. Se revisó el avance de las integraciones con Firebase Cloud Messaging, las geocercas y los servicios del backend, identificando y resolviendo los impedimentos encontrados durante el desarrollo.
+
+\textbf{Principales acuerdos y decisiones:}
+
+\begin{itemize}[leftmargin=1.2cm]
+
+\item Utilizar Firebase Cloud Messaging para el envío de notificaciones push.
+
+\item Implementar geocercas para determinar cuándo notificar a los ciudadanos.
+
+\item Evitar el envío repetido de notificaciones para un mismo recorrido.
+
+\item Centralizar la consulta del estado de las rutas desde el backend.
+
+\end{itemize}
+
+\subsubsection{Sprint Review}
+
+\textbf{¿Qué se logró?}
+
+Se implementó el sistema de notificaciones mediante Firebase Cloud Messaging, permitiendo informar a los ciudadanos cuando la unidad recolectora se encuentra próxima a su ubicación. Además, se desarrolló el módulo para consultar cancelaciones y reprogramaciones del servicio, mejorando la comunicación entre el sistema y los ciudadanos.
+
+\subsubsection{Sprint Retrospective}
+
+\textbf{Mejoras aplicadas al proceso:}
+
+\begin{itemize}[leftmargin=1.2cm]
+
+\item Se mejoró la integración entre el backend y Firebase.
+
+\item Se optimizó el proceso de cálculo de proximidad mediante geocercas.
+
+\item Se reforzó la validación de eventos antes del envío de notificaciones.
+
+\item Se documentó el flujo completo del sistema de notificaciones para facilitar su mantenimiento.
+
+\item Se fortaleció la coordinación entre frontend y backend durante las integraciones.
+
+\end{itemize}
+
+\subsection{Sprint 4 – Monitoreo de Unidades y Cumplimiento de Rutas}
+
+\subsubsection{Objetivo del sprint}
+
+Implementar el módulo de monitoreo para que los administradores puedan visualizar la ubicación en tiempo real de las unidades recolectoras y consultar el cumplimiento de las rutas programadas.
+
+\subsubsection{Sprint planning}
+
+\textbf{Historias de usuario propuestas:}
+
+\begin{longtable}{|p{1cm}|p{8cm}|p{3cm}|}
+\hline
+\textbf{ID} & \textbf{Historia de Usuario} & \textbf{Prioridad} \\
+\hline
+HU8 & Como administrador, quiero conocer la ubicación actual del camión recolector para realizar el seguimiento de las unidades. & Alta \\
+\hline
+HU9 & Como administrador, quiero conocer el cumplimiento de las rutas para supervisar el desempeño del servicio de recolección. & Alta \\
+\hline
+\end{longtable}
+
+\subsubsection{Historias de usuario completadas}
+
+\begin{longtable}{|p{1cm}|p{8cm}|p{3cm}|}
+\hline
+\textbf{ID} & \textbf{Historia de Usuario} & \textbf{Estado} \\
+\hline
+HU8 & Monitoreo de ubicación del camión recolector & Completado \\
+\hline
+HU9 & Consulta del cumplimiento de rutas & Completado \\
+\hline
+\end{longtable}
+
+\subsubsection{Tareas realizadas}
+
+\paragraph{Historia de Usuario 1: Monitoreo de ubicación del camión (HU8)}
+
+\textbf{Descripción:} El administrador debe poder visualizar la ubicación actual de las unidades recolectoras mediante un mapa interactivo para realizar el seguimiento de las rutas.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El sistema debe mostrar la ubicación actual del camión en un mapa.
+    \item La información debe actualizarse desde el backend.
+    \item Debe identificarse claramente cada unidad recolectora.
+    \item El sistema debe mostrar un mensaje cuando no exista información disponible.
+\end{itemize}
+
+\subparagraph{Subtask 1.1: Implementar endpoint para ubicación de unidades}
+
+\textbf{Descripción:} Implementar el servicio encargado de obtener la ubicación actual de las unidades recolectoras y exponerla mediante un endpoint del backend.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El backend debe exponer un endpoint para consultar la ubicación de las unidades.
+    \item La respuesta debe devolverse en formato JSON.
+    \item Debe manejar correctamente errores de consulta.
+    \item El endpoint debe responder con código HTTP 200 cuando la consulta sea exitosa.
+\end{itemize}
+
+\subparagraph{Subtask 1.2: Implementar interfaz de monitoreo}
+
+\textbf{Descripción:} Implementar una interfaz para visualizar la ubicación de las unidades recolectoras mediante un mapa interactivo.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El mapa debe mostrar la ubicación de las unidades.
+    \item Debe actualizar la información cuando existan nuevos datos.
+    \item Debe permitir identificar fácilmente cada unidad.
+    \item La interfaz debe ser responsiva.
+\end{itemize}
+
+\paragraph{Historia de Usuario 2: Consulta del cumplimiento de rutas (HU9)}
+
+\textbf{Descripción:} El administrador debe poder consultar el estado de cumplimiento de las rutas de recolección para supervisar el desempeño de las unidades.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El sistema debe mostrar el estado de las rutas.
+    \item Debe indicar si una ruta fue completada o se encuentra pendiente.
+    \item La información debe obtenerse desde el backend.
+    \item Debe mostrarse de forma clara para el administrador.
+\end{itemize}
+
+\subparagraph{Subtask 2.1: Implementar consulta de cumplimiento de rutas}
+
+\textbf{Descripción:} Implementar el endpoint encargado de consultar el estado de las rutas programadas y retornar el nivel de cumplimiento de cada una.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El backend debe exponer un endpoint para consultar el cumplimiento de rutas.
+    \item El endpoint debe retornar la información en formato JSON.
+    \item Debe manejar correctamente errores de consulta.
+    \item Debe responder con código HTTP 200 cuando la consulta sea exitosa.
+\end{itemize}
+
+\subparagraph{Subtask 2.2: Implementar panel de seguimiento}
+
+\textbf{Descripción:} Implementar un panel para que el administrador pueda consultar el estado de cumplimiento de las rutas de recolección.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El sistema debe mostrar el estado actual de cada ruta.
+    \item Debe indicar las rutas completadas y pendientes.
+    \item Debe actualizar la información desde el backend.
+    \item Debe mostrar un mensaje cuando no existan registros.
+\end{itemize}
+
+\subsubsection{Resultados y entregables}
+
+\textbf{Entregables del Sprint 4:}
+
+\begin{itemize}[leftmargin=1.2cm]
+
+\item Módulo de monitoreo para visualizar la ubicación de las unidades recolectoras.
+
+\item Endpoint para consultar la ubicación de las unidades.
+
+\item Panel de seguimiento para administradores.
+
+\item Consulta del cumplimiento de rutas desde el backend.
+
+\item Integración entre el sistema de monitoreo y la base de datos.
+
+\item Visualización del estado de las rutas mediante una interfaz responsiva.
+
+\end{itemize}
+
+\subsubsection{Diagramas UML generados en este sprint}
+
+% Aquí se insertarán las figuras correspondientes
+
+\subsubsection{Daily Scrums}
+
+Durante el Sprint 4 se realizaron reuniones de seguimiento para coordinar el desarrollo del módulo de monitoreo de unidades y la consulta del cumplimiento de rutas. Se revisó el avance de la integración entre el backend y la interfaz de monitoreo, así como la correcta visualización de la información para los administradores.
+
+\textbf{Principales acuerdos y decisiones:}
+
+\begin{itemize}[leftmargin=1.2cm]
+
+\item Implementar el monitoreo mediante un mapa interactivo.
+
+\item Centralizar la información de ubicación en el backend.
+
+\item Mostrar el estado actualizado de las rutas para facilitar el seguimiento.
+
+\item Mantener una interfaz sencilla y responsiva para los administradores.
+
+\end{itemize}
+
+\subsubsection{Sprint Review}
+
+\textbf{¿Qué se logró?}
+
+Se implementó el módulo de monitoreo de unidades recolectoras, permitiendo visualizar la ubicación de los camiones mediante un mapa. Asimismo, se desarrolló el módulo para consultar el cumplimiento de las rutas, proporcionando a los administradores una herramienta para supervisar el desarrollo del servicio de recolección.
+
+\subsubsection{Sprint Retrospective}
+
+\textbf{Mejoras aplicadas al proceso:}
+
+\begin{itemize}[leftmargin=1.2cm]
+
+\item Se mejoró la comunicación entre los módulos de monitoreo y backend.
+
+\item Se optimizó la consulta de información de las rutas.
+
+\item Se fortaleció la validación de datos antes de mostrarlos en la interfaz.
+
+\item Se documentó el flujo de monitoreo para facilitar futuras mejoras.
+
+\item Se mejoró la coordinación entre los integrantes del equipo durante el desarrollo del sprint.
+
+\end{itemize}
+
+\subsection{Sprint 5 – Clasificación de Residuos y Estadísticas por Zona}
+
+\subsubsection{Objetivo del sprint}
+
+Implementar el módulo de clasificación de residuos y la visualización de estadísticas por zona, permitiendo identificar el tipo de residuo reportado y consultar información consolidada sobre los residuos recolectados.
+
+\subsubsection{Sprint planning}
+
+\textbf{Historias de usuario propuestas:}
+
+\begin{longtable}{|p{1cm}|p{8cm}|p{3cm}|}
+\hline
+\textbf{ID} & \textbf{Historia de Usuario} & \textbf{Prioridad} \\
+\hline
+HU10 & Como ciudadano, quiero clasificar el tipo de residuo que reporto para facilitar su gestión. & Alta \\
+\hline
+HU11 & Como administrador, quiero visualizar estadísticas de residuos recolectados por zona para apoyar la toma de decisiones. & Alta \\
+\hline
+\end{longtable}
+
+\subsubsection{Historias de usuario completadas}
+
+\begin{longtable}{|p{1cm}|p{8cm}|p{3cm}|}
+\hline
+\textbf{ID} & \textbf{Historia de Usuario} & \textbf{Estado} \\
+\hline
+HU10 & Clasificación de residuos & Completado \\
+\hline
+HU11 & Estadísticas de residuos por zona & Completado \\
+\hline
+\end{longtable}
+
+\subsubsection{Tareas realizadas}
+
+\paragraph{Historia de Usuario 1: Clasificación de residuos (HU10)}
+
+\textbf{Descripción:} El ciudadano debe poder clasificar el tipo de residuo al momento de registrar un reporte, facilitando su identificación y posterior tratamiento.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El sistema debe permitir seleccionar el tipo de residuo.
+    \item Deben existir categorías predefinidas para la clasificación.
+    \item La clasificación debe almacenarse junto con el reporte.
+    \item El sistema debe validar que se seleccione una categoría antes del registro.
+\end{itemize}
+
+\subparagraph{Subtask 1.1: Implementar clasificación de residuos}
+
+\textbf{Descripción:} Incorporar el campo de clasificación de residuos dentro del formulario de registro de reportes, permitiendo seleccionar el tipo correspondiente.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item La interfaz debe mostrar las categorías disponibles.
+    \item La información debe enviarse correctamente al backend.
+    \item El backend debe almacenar la clasificación del residuo.
+    \item Debe mostrarse un mensaje de confirmación al registrar el reporte.
+\end{itemize}
+
+\paragraph{Historia de Usuario 2: Estadísticas por zona (HU11)}
+
+\textbf{Descripción:} El administrador debe consultar estadísticas de residuos recolectados por zona para conocer el comportamiento del servicio de recolección.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El sistema debe mostrar estadísticas agrupadas por zona.
+    \item Debe permitir identificar la cantidad de residuos registrados.
+    \item La información debe obtenerse desde el backend.
+    \item La visualización debe ser clara para el administrador.
+\end{itemize}
+
+\subparagraph{Subtask 2.1: Implementar consulta de estadísticas}
+
+\textbf{Descripción:} Implementar un endpoint encargado de obtener las estadísticas de residuos registrados por zona.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El backend debe exponer un endpoint para consultar estadísticas.
+    \item La respuesta debe devolverse en formato JSON.
+    \item Debe manejar correctamente errores de consulta.
+    \item El endpoint debe responder con código HTTP 200 cuando la consulta sea exitosa.
+\end{itemize}
+
+\subparagraph{Subtask 2.2: Implementar panel de estadísticas}
+
+\textbf{Descripción:} Implementar una interfaz para visualizar las estadísticas de residuos recolectados por zona.
+
+\textbf{Criterios de aceptación:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item El sistema debe mostrar la información mediante gráficos o indicadores.
+    \item Debe actualizar la información obtenida desde el backend.
+    \item Debe mostrar un mensaje cuando no existan datos registrados.
+    \item La interfaz debe ser responsiva.
+\end{itemize}
+
+\subsubsection{Resultados y entregables}
+
+\textbf{Entregables del Sprint 5:}
+
+\begin{itemize}[leftmargin=1.2cm]
+
+\item Módulo para la clasificación de residuos durante el registro de reportes.
+
+\item Endpoint para consultar estadísticas de residuos por zona.
+
+\item Panel administrativo para visualizar estadísticas.
+
+\item Integración entre frontend y backend para la consulta de información.
+
+\item Visualización de indicadores por zona.
+
+\item Validaciones para el registro de la clasificación de residuos.
+
+\end{itemize}
+
+\subsubsection{Diagramas UML generados en este sprint}
+
+% Aquí se insertarán las figuras correspondientes.
+
+\subsubsection{Daily Scrums}
+
+Durante el Sprint 5 se realizaron reuniones de seguimiento para coordinar el desarrollo del módulo de clasificación de residuos y la implementación del panel de estadísticas por zona. Se revisó el avance de las integraciones entre frontend y backend, así como la validación de la información mostrada a los administradores.
+
+\textbf{Principales acuerdos y decisiones:}
+
+\begin{itemize}[leftmargin=1.2cm]
+
+\item Definir categorías de residuos para facilitar su clasificación.
+
+\item Centralizar el procesamiento de estadísticas en el backend.
+
+\item Mostrar la información agrupada por zona.
+
+\item Mantener una interfaz sencilla para la visualización de estadísticas.
+
+\end{itemize}
+
+\subsubsection{Sprint Review}
+
+\textbf{¿Qué se logró?}
+
+Se implementó el módulo de clasificación de residuos para mejorar el registro de incidencias y se desarrolló el panel de estadísticas por zona, permitiendo consultar información consolidada sobre los residuos registrados y apoyar la supervisión del servicio.
+
+\subsubsection{Sprint Retrospective}
+
+\textbf{Mejoras aplicadas al proceso:}
+
+\begin{itemize}[leftmargin=1.2cm]
+
+\item Se mejoró la organización de la información utilizada para las estadísticas.
+
+\item Se optimizó la comunicación entre frontend y backend.
+
+\item Se fortaleció la validación de los datos registrados.
+
+\item Se documentó el flujo de generación de estadísticas.
+
+\item Se mejoró la coordinación entre los integrantes durante el desarrollo del sprint.
+
+\end{itemize}
+
+
+
+\subsection{Sprint 6 – Despliegue y Migración a Producción}
+
+\subsubsection{Objetivo del sprint}
+
+Preparar el sistema para producción, migrando los servicios a plataformas de despliegue en la nube y validando la comunicación entre todos los componentes del sistema en entorno productivo.
+
+\subsubsection{Sprint planning}
+
+\textbf{Historias de usuario relacionadas con el despliegue:}
+
+\begin{longtable}{|p{1cm}|p{8cm}|p{3cm}|}
+\hline
+\textbf{ID} & \textbf{Historia de Usuario} & \textbf{Prioridad} \\
+\hline
+HU12 & Como administrador del sistema, quiero que el backend esté desplegado en un entorno de producción estable para que los usuarios puedan acceder al sistema de forma continua. & Alta \\
+\hline
+HU13 & Como administrador, quiero que la aplicación web administrativa esté publicada en producción para acceder desde cualquier navegador. & Alta \\
+\hline
+HU14 & Como ciudadano, quiero que el sistema de automatización de respuestas (n8n y Telegram) funcione correctamente en producción. & Alta \\
+\hline
+\end{longtable}
+
+\subsubsection{Historias de usuario completadas}
+
+\begin{longtable}{|p{1cm}|p{8cm}|p{3cm}|}
+\hline
+\textbf{ID} & \textbf{Historia de Usuario} & \textbf{Estado} \\
+\hline
+HU12 & Despliegue del backend en Railway & Completado \\
+\hline
+HU13 & Publicación de la aplicación web en Vercel & Completado \\
+\hline
+HU14 & Integración de n8n y Telegram en producción & Completado \\
+\hline
+\end{longtable}
+
+\subsubsection{Tareas realizadas}
+
+\paragraph{Tarea 1: Configuración del backend en Railway}
+
+\textbf{Descripción:} Migrar el backend de Node.js + Express a la plataforma Railway, configurando las variables de entorno necesarias y verificando la conexión con Supabase y Firebase Cloud Messaging.
+
+\textbf{Actividades realizadas:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Configuración del servicio de Node.js en Railway a partir del repositorio de GitHub.
+    \item Configuración de las variables de entorno (\texttt{SUPABASE\_URL}, \texttt{SUPABASE\_SERVICE\_ROLE\_KEY}, \texttt{JWT\_SECRET}, \texttt{PORT}, \texttt{FIREBASE\_SERVICE\_ACCOUNT}, entre otras) en el panel de Railway.
+    \item Ajuste de las URLs de los endpoints para el entorno de producción.
+    \item Verificación de la conexión del backend con la base de datos de Supabase.
+    \item Validación de los endpoints principales (\texttt{/api/auth/login}, \texttt{/api/reportes}, \texttt{/api/usuarios}, \texttt{/health}).
+    \item Corrección de errores de configuración detectados durante la migración.
+\end{itemize}
+
+\paragraph{Tarea 2: Configuración del workflow de n8n en Railway}
+
+\textbf{Descripción:} Desplegar la instancia de n8n en Railway y configurar el workflow de automatización para el bot de Telegram y las notificaciones push.
+
+\textbf{Actividades realizadas:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Despliegue de la instancia de n8n en Railway.
+    \item Configuración del webhook de Telegram para recibir mensajes de los ciudadanos.
+    \item Configuración del flujo de automatización para responder consultas de horarios y rutas desde el bot de Telegram.
+    \item Integración del workflow de n8n con el backend para consultar la información de horarios.
+    \item Pruebas funcionales del flujo completo: Telegram $\rightarrow$ n8n $\rightarrow$ Backend $\rightarrow$ Supabase.
+\end{itemize}
+
+\paragraph{Tarea 3: Publicación de la aplicación web en Vercel}
+
+\textbf{Descripción:} Publicar la aplicación web administrativa desarrollada con React + Vite en la plataforma Vercel.
+
+\textbf{Actividades realizadas:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Configuración de la integración entre el repositorio de GitHub y Vercel para despliegue continuo.
+    \item Ajuste de las variables de entorno en Vercel (URL del backend, claves de API).
+    \item Ajuste de las URLs de los endpoints del backend de desarrollo a producción en el código de la aplicación web.
+    \item Build y despliegue de la aplicación web en Vercel.
+    \item Verificación de la aplicación web publicada: acceso público, autenticación, consumo de endpoints.
+\end{itemize}
+
+\paragraph{Tarea 4: Pruebas funcionales del despliegue completo}
+
+\textbf{Descripción:} Validar la comunicación entre todos los componentes del sistema en producción.
+
+\textbf{Actividades realizadas:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Validación de la comunicación Flutter (aplicación móvil) $\leftrightarrow$ Backend (Railway) $\leftrightarrow$ Supabase.
+    \item Validación de la comunicación Backend (Railway) $\leftrightarrow$ n8n (Railway).
+    \item Validación del flujo Telegram Bot $\leftrightarrow$ n8n $\leftrightarrow$ Backend.
+    \item Validación del despliegue de la aplicación web React + Vite en Vercel.
+    \item Pruebas de envío de notificaciones push a través de Firebase Cloud Messaging desde el entorno de producción.
+    \item Corrección de errores encontrados durante las pruebas de integración en producción.
+\end{itemize}
+
+
+\subsubsection{Resultados y entregables}
+
+\textbf{Entregables del Sprint 6:}
+
+\begin{itemize}[leftmargin=1.2cm]
+
+\item Backend desplegado y operativo en Railway.
+
+\item Instancia de n8n desplegada y configurada en Railway.
+
+\item Aplicación web React + Vite publicada en Vercel.
+
+\item Bot de Telegram integrado y funcional en producción.
+
+\item Variables de entorno configuradas en todos los servicios.
+
+\item Endpoints ajustados para el entorno de producción.
+
+\item Flujos de comunicación validados entre todos los componentes.
+
+\item Sistema completamente operativo en producción.
+
+\end{itemize}
+
+\subsubsection{Daily Scrums}
+
+Durante el Sprint 6 se realizaron reuniones de seguimiento para coordinar las actividades de migración a producción. Se revisó el estado del despliegue en Railway y Vercel, la configuración de las variables de entorno y la corrección de errores detectados durante las pruebas de integración.
+
+\textbf{Principales acuerdos y decisiones:}
+
+\begin{itemize}[leftmargin=1.2cm]
+
+\item Utilizar Railway para el backend y n8n por su facilidad de integración con Node.js.
+
+\item Utilizar Vercel para la aplicación web React + Vite por su soporte nativo para este framework.
+
+\item Configurar todas las variables de entorno directamente en las plataformas de despliegue, sin exponerlas en el código.
+
+\item Centralizar la documentación del despliegue en el repositorio de GitHub.
+
+\item Realizar pruebas funcionales completas antes de declarar el despliegue como finalizado.
+
+\end{itemize}
+
+\subsubsection{Sprint Review}
+
+\textbf{¿Qué se logró?}
+
+El sistema fue desplegado exitosamente en producción. El backend de Node.js + Express quedó alojado en Railway, con conexión funcional a Supabase y Firebase Cloud Messaging. La instancia de n8n fue configurada en Railway, integrando el bot de Telegram para la consulta de horarios y rutas. La aplicación web React + Vite fue publicada en Vercel, permitiendo el acceso desde cualquier navegador. Se validó la comunicación completa entre todos los componentes: Flutter (aplicación móvil), backend en Railway, n8n, Telegram Bot, aplicación web en Vercel y Supabase. El sistema quedó operativo y listo para ser utilizado por los usuarios finales.
+
+\subsubsection{Sprint Retrospective}
+
+\textbf{Lecciones aprendidas durante la migración a producción:}
+
+\begin{itemize}[leftmargin=1.2cm]
+
+\item La configuración temprana de las variables de entorno evitó la exposición accidental de credenciales durante la migración.
+
+\item La separación de responsabilidades en el backend facilitó la migración a Railway sin necesidad de modificar la lógica de negocio.
+
+\item Las pruebas de integración en producción revelaron errores que no eran visibles en el entorno de desarrollo, especialmente relacionados con CORS y la configuración de dominios.
+
+\item La integración de n8n con Telegram requirió ajustes específicos en los webhooks para funcionar correctamente en producción.
+
+\item El despliegue en Vercel se simplificó gracias a la integración directa con el repositorio de GitHub.
+
+\item Se recomienda para futuros proyectos documentar el proceso de despliegue desde el inicio para facilitar la migración final a producción.
+
+\end{itemize}
+
+\subsection{Metodología de Planificación y Ejecución de Sprints}
+
+\subsubsection{Enfoque de planificación}
+
+Para la planificación de los sprints, se ha adoptado un enfoque pragmático donde únicamente se registran y documentan aquellas historias de usuario que efectivamente fueron completadas durante el sprint. Este enfoque responde a la naturaleza dinámica del desarrollo de software, donde la planificación inicial no siempre se cumple al pie de la letra debido a:
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Cambios en los requisitos durante el desarrollo.
+    \item Estimaciones de tiempo que no se ajustan a la realidad.
+    \item Dependencias técnicas que surgen durante la implementación.
+    \item Ajustes en las prioridades según las necesidades del proyecto.
+\end{itemize}
+
+De esta manera, se prioriza la transparencia en el avance real del proyecto, evitando documentar tareas que no fueron ejecutadas y reflejando fielmente el trabajo realizado.
+
+\subsubsection{Resumen de sprints ejecutados}
+
+\begin{longtable}{|p{2cm}|p{4cm}|p{8cm}|}
+\hline
+\textbf{Sprint} & \textbf{Enfoque principal} & \textbf{Historias completadas} \\
+\hline
+Sprint 0 & Instalación y configuración del entorno de desarrollo & Configuración de herramientas, repositorios y dependencias \\
+\hline
+Sprint 1 & Gestión de usuarios, autenticación y consulta de horarios & HU1: Inicio de sesión, HU2: Gestión de usuarios, HU3: Consulta de horarios \\
+\hline
+Sprint 2 & Reporte de acumulación de basura y visualización de reportes & HU4: Reporte de basura, HU5: Visualización de reportes \\
+\hline
+Sprint 3 & Sistema de notificaciones & HU6: Notificaciones por proximidad \\
+\hline
+Sprint 4 & Monitoreo de unidades y cumplimiento de rutas & HU8: Monitoreo de ubicación, HU9: Cumplimiento de rutas \\
+\hline
+Sprint 5 & Clasificación de residuos y estadísticas por zona & HU10: Clasificación de residuos, HU11: Estadísticas por zona \\
+\hline
+Sprint 6 & Despliegue y migración a producción & HU12: Despliegue backend en Railway, HU13: Publicación web en Vercel, HU14: Integración n8n y Telegram \\
+\hline
+\end{longtable}
+
+\subsubsection{Sprint 0 – Configuración del entorno de desarrollo}
+
+\textbf{Objetivo:} Establecer las bases técnicas del proyecto, configurando todas las herramientas y entornos necesarios para el desarrollo de los sprints posteriores.
+
+\textbf{Actividades realizadas:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Instalación y configuración de Node.js para el backend.
+    \item Configuración de PostgreSQL como sistema gestor de base de datos.
+    \item Instalación de dependencias y librerías necesarias (Express, BCrypt, JWT).
+    \item Configuración del entorno de desarrollo para la aplicación móvil (Flutter).
+    \item Configuración del entorno de desarrollo para la plataforma web (React + Vite).
+    \item Creación de repositorios en GitHub y configuración de ramas (main, develop, feature).
+    \item Configuración de n8n para futuras automatizaciones.
+    \item Configuración de Supabase para almacenamiento de archivos.
+    \item Establecimiento de estándares de codificación y buenas prácticas.
+\end{itemize}
+
+\subsubsection{Sprint 1 – Gestión de Usuarios, Autenticación y Consulta de Horarios}
+
+\textbf{Objetivo:} Implementar el módulo completo de gestión de usuarios, incluyendo autenticación segura, diseño de base de datos, y funcionalidad de consulta de horarios y rutas de recolección.
+
+\textbf{Historias completadas:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{HU1 - Inicio de sesión para ciudadanos:} Implementación de pantalla de login en aplicación móvil, plataforma web responsiva y sistema de autenticación con BCrypt y JWT.
+    \item \textbf{HU2 - Gestión de usuarios:} Desarrollo de panel administrativo para listar, filtrar, deshabilitar y rehabilitar usuarios.
+    \item \textbf{HU3 - Consulta de horarios y rutas:} Implementación de interfaz web, bot de Telegram con n8n, y endpoint para respuestas automatizadas.
+\end{itemize}
+
+\textbf{Entregables principales:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Base de datos funcional (tablas: usuarios, roles, zonas, horarios, rutas).
+    \item API de autenticación con JWT.
+    \item Aplicación móvil con login funcional.
+    \item Panel administrativo web para gestión de usuarios.
+    \item Bot de Telegram para consulta de horarios.
+\end{itemize}
+
+\subsubsection{Sprint 2 – Reporte de Acumulación de Basura y Visualización de Reportes}
+
+\textbf{Objetivo:} Implementar el módulo de reporte de acumulación de basura para ciudadanos y el módulo de visualización de reportes para administradores.
+
+\textbf{Historias completadas:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{HU4 - Reporte de acumulación de basura:} Implementación de interfaz para reportar incidencias con descripción, distrito, geolocalización y fotografía.
+    \item \textbf{HU5 - Visualización de reportes:} Desarrollo de panel de administración para visualizar todos los reportes con detalles, fotografías y mapa de ubicación.
+\end{itemize}
+
+\textbf{Entregables principales:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Interfaz de reporte de basura en aplicación móvil.
+    \item Endpoint POST /api/reportes para crear reportes.
+    \item Endpoint GET /api/reportes para consultar reportes.
+    \item Panel de visualización de reportes para administradores.
+    \item Integración con Supabase Storage para almacenamiento de imágenes.
+    \item Sistema de manejo de errores robusto.
+\end{itemize}
+
+\subsubsection{Sprint 3 – Sistema de Notificaciones}
+
+\textbf{Objetivo:} Implementar el sistema de notificaciones para informar a los ciudadanos cuando la unidad recolectora se encuentre próxima a su ubicación.
+
+\textbf{Historias completadas:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{HU6 - Notificaciones por proximidad del recolector:} Implementación del sistema de notificaciones push mediante Firebase Cloud Messaging y geocercas para detectar la proximidad de la unidad recolectora.
+\end{itemize}
+
+\textbf{Entregables principales:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Sistema de geocercas para detectar la proximidad entre ciudadanos y unidades recolectoras.
+    \item Integración con Firebase Cloud Messaging para el envío de notificaciones push.
+    \item Servicio backend para el procesamiento y envío de notificaciones.
+    \item Integración entre backend, Supabase y Firebase para el manejo de notificaciones.
+\end{itemize}
+
+\subsubsection{Sprint 4 – Monitoreo de Unidades y Cumplimiento de Rutas}
+
+\textbf{Objetivo:} Implementar el módulo de monitoreo para que los administradores puedan visualizar la ubicación en tiempo real de las unidades recolectoras y consultar el cumplimiento de las rutas programadas.
+
+\textbf{Historias completadas:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{HU8 - Monitoreo de ubicación del camión recolector:} Implementación de un mapa interactivo para visualizar la ubicación de las unidades recolectoras en tiempo real.
+    \item \textbf{HU9 - Consulta del cumplimiento de rutas:} Desarrollo del panel de seguimiento para consultar el estado de cumplimiento de las rutas de recolección.
+\end{itemize}
+
+\textbf{Entregables principales:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Módulo de monitoreo para visualizar la ubicación de las unidades recolectoras.
+    \item Endpoint para consultar la ubicación de las unidades.
+    \item Panel de seguimiento para administradores.
+    \item Consulta del cumplimiento de rutas desde el backend.
+    \item Visualización del estado de las rutas mediante una interfaz responsiva.
+\end{itemize}
+
+\subsubsection{Sprint 5 – Clasificación de Residuos y Estadísticas por Zona}
+
+\textbf{Objetivo:} Implementar el módulo de clasificación de residuos y la visualización de estadísticas por zona, permitiendo identificar el tipo de residuo reportado y consultar información consolidada sobre los residuos recolectados.
+
+\textbf{Historias completadas:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{HU10 - Clasificación de residuos:} Incorporación de categorías de residuos en el registro de reportes para facilitar su identificación y posterior tratamiento.
+    \item \textbf{HU11 - Estadísticas de residuos por zona:} Implementación del panel de estadísticas para consultar información consolidada sobre los residuos registrados por zona.
+\end{itemize}
+
+\textbf{Entregables principales:}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Módulo para la clasificación de residuos durante el registro de reportes.
+    \item Endpoint para consultar estadísticas de residuos por zona.
+    \item Panel administrativo para visualizar estadísticas.
+    \item Visualización de indicadores por zona.
+    \item Validaciones para el registro de la clasificación de residuos.
+\end{itemize}
+
+\subsubsection{Lecciones aprendidas y mejoras aplicadas}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item La planificación flexible permite adaptarse mejor a los cambios y desafíos del desarrollo.
+    \item La documentación de sprints completados refleja de manera más precisa el progreso real del proyecto.
+    \item Las reuniones en horarios flexibles (tardes y fines de semana) facilitaron la participación de todos los integrantes del equipo.
+    \item La integración temprana de servicios externos (Supabase, Firebase, n8n) agilizó el desarrollo de funcionalidades complejas.
+    \item El uso de Firebase Cloud Messaging permitió implementar notificaciones push de manera eficiente y directa hacia los dispositivos móviles.
+    \item La implementación de geocercas facilitó la detección de proximidad entre las unidades recolectoras y los ciudadanos.
+    \item La centralización de la información de monitoreo en el backend facilitó la consulta de ubicaciones y el seguimiento de rutas.
+    \item La implementación de estadísticas por zona proporcionó información útil para la supervisión del servicio de recolección.
+    \item La migración a plataformas cloud (Railway y Vercel) permitió garantizar la disponibilidad del sistema en producción sin necesidad de gestionar infraestructura propia.
+    \item La configuración de variables de entorno en cada plataforma de despliegue evitó la exposición de credenciales en el código fuente.
+\end{itemize}
+
+\section{DISEÑO Y ARQUITECTURA DEL SISTEMA}
+
+\subsection{Arquitectura general del sistema}
+
+El sistema utiliza una arquitectura cliente-servidor organizada en capas, donde la aplicación móvil y la plataforma web actúan como clientes que se comunican con un backend tipo API REST desarrollado en Node.js con Express. El backend sigue una estructura por capas que separa las rutas, los middlewares, los controladores y los servicios, permitiendo que cada componente tenga una responsabilidad clara dentro del sistema.
+
+El flujo general de comunicación entre los componentes es el siguiente: la aplicación móvil desarrollada en Flutter envía solicitudes HTTP al backend a través de un cliente centralizado. El backend procesa cada solicitud aplicando middlewares de seguridad y autenticación, luego el controlador correspondiente delega la lógica de negocio al servicio, y finalmente el servicio consulta o almacena la información en Supabase, que actúa como plataforma Backend-as-a-Service y gestiona la base de datos PostgreSQL y el almacenamiento de archivos.
+
+Para el envío de notificaciones push, el backend utiliza Firebase Cloud Messaging. Cuando se detecta que una unidad recolectora se encuentra próxima a la ubicación de un ciudadano, el servicio de geocercas calcula la distancia y el servicio de notificaciones envía el mensaje al dispositivo móvil mediante el token FCM registrado. Por otra parte, la herramienta n8n se utiliza para flujos de automatización, como el bot de Telegram para la consulta de horarios y rutas de recolección.
+
+\begin{figure}[H]
+    \centering
+    % FIGURA PENDIENTE: Insertar aquí el diagrama de arquitectura general del sistema
+    % \includegraphics[width=0.9\textwidth]{arquitectura.png}
+    \caption{Arquitectura general del sistema}
+    \label{fig:arquitectura_general}
+\end{figure}
+
+\subsection{Modelo de base de datos}
+
+La base de datos del sistema está implementada en PostgreSQL y es gestionada por Supabase. El modelo se organiza en torno a las entidades principales del sistema de recolección de residuos.
+
+Entre las tablas más importantes se encuentran:
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \texttt{users}: almacena las cuentas de autenticación con correo electrónico, contraseña cifrada y rol del usuario.
+    \item \texttt{usuarios}: complementa la información de los usuarios con datos como nombre, apellido, teléfono, zona y ubicación geográfica.
+    \item \texttt{roles} y \texttt{zonas}: definen los roles del sistema y las zonas de recolección.
+    \item \texttt{rutas}, \texttt{ruta\_puntos} y \texttt{horarios}: representan las rutas de recolección, sus puntos geográficos y los horarios por día.
+    \item \texttt{reportes\_malos\_trabajos}: registra las incidencias reportadas por los ciudadanos con descripción, distrito, ubicación y fotografía.
+    \item \texttt{unidades\_recoleccion} y \texttt{ubicaciones\_unidad}: almacenan las unidades recolectoras y su historial de ubicaciones GPS.
+    \item \texttt{recolecciones}: registra los residuos recolectados por tipo y peso para las estadísticas.
+\end{itemize}
+
+Las relaciones principales se establecen mediante claves foráneas: los usuarios pertenecen a un rol y a una zona; las rutas pertenecen a una zona y contienen múltiples puntos; los horarios están asociados a una ruta; las unidades pueden tener una ruta asignada; los reportes están vinculados al usuario que los registró; y las recolecciones están asociadas a una unidad y una ruta.
+
+\begin{lstlisting}[language=SQL, caption={Fragmento representativo del esquema de base de datos}]
+CREATE TABLE usuarios (
+    id_usuario INT4 PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    nombre VARCHAR(100) NOT NULL,
+    apellido VARCHAR(100) NOT NULL,
+    correo VARCHAR(255) NOT NULL UNIQUE,
+    id_rol INT4 NOT NULL REFERENCES roles(id_rol),
+    id_zona INT4 REFERENCES zonas(id_zona)
+);
+
+CREATE TABLE unidades_recoleccion (
+    id_unidad INT4 PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    codigo VARCHAR(30) NOT NULL UNIQUE,
+    nombre VARCHAR(100) NOT NULL,
+    id_ruta INT4 REFERENCES rutas(id_ruta)
+);
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    % FIGURA PENDIENTE: Insertar aquí el diagrama entidad-relación de la base de datos
+    % \includegraphics[width=0.9\textwidth]{diagrama_er.png}
+    \caption{Diagrama entidad-relación del sistema}
+    \label{fig:diagrama_er}
+\end{figure}
+
+\subsection{Modelo UML general consolidado}
+
+Durante el desarrollo del proyecto se elaboraron diagramas UML para representar los distintos aspectos del sistema. Estos diagramas se fueron generando conforme se implementaron las historias de usuario de cada sprint.
+
+Los principales diagramas utilizados son:
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Diagrama de casos de uso:} representa las interacciones entre los actores (ciudadano, administrador y recolector) y las funcionalidades del sistema, como el inicio de sesión, la gestión de usuarios, el registro de reportes y la consulta de rutas.
+    
+    \item \textbf{Diagrama de clases:} muestra la estructura del modelo de datos y las relaciones entre las entidades principales del sistema.
+    
+    \item \textbf{Diagrama de secuencia:} describe el flujo de interacción entre los componentes para procesos específicos, como la autenticación con JWT o la deshabilitación de un usuario.
+    
+    \item \textbf{Diagrama de actividades:} representa el flujo de trabajo de procesos como el inicio de sesión o el registro de un reporte de acumulación de basura.
+    
+    \item \textbf{Diagrama de componentes:} ilustra la organización de los componentes del sistema y la forma en que se comunican entre sí.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    % FIGURA PENDIENTE: Insertar aquí el diagrama de casos de uso general
+    % \includegraphics[width=0.9\textwidth]{casos_uso_general.png}
+    \caption{Diagrama de casos de uso general del sistema}
+    \label{fig:casos_uso_general}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    % FIGURA PENDIENTE: Insertar aquí el diagrama de clases consolidado
+    % \includegraphics[width=0.9\textwidth]{clases_general.png}
+    \caption{Diagrama de clases consolidado}
+    \label{fig:clases_general}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    % FIGURA PENDIENTE: Insertar aquí el diagrama de secuencia general
+    % \includegraphics[width=0.9\textwidth]{secuencia_general.png}
+    \caption{Diagrama de secuencia general}
+    \label{fig:secuencia_general}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    % FIGURA PENDIENTE: Insertar aquí el diagrama de actividades consolidado
+    % \includegraphics[width=0.9\textwidth]{actividades_general.png}
+    \caption{Diagrama de actividades consolidado}
+    \label{fig:actividades_general}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    % FIGURA PENDIENTE: Insertar aquí el diagrama de componentes del sistema
+    % \includegraphics[width=0.9\textwidth]{componentes_general.png}
+    \caption{Diagrama de componentes del sistema}
+    \label{fig:componentes_general}
+\end{figure}
+
+\subsection{Patrones de diseño aplicados}
+
+En el desarrollo del sistema se aplicaron patrones de diseño de forma implícita, a partir de la estructura adoptada para el backend y el frontend.
+
+El patrón más representativo es la \textbf{arquitectura por capas}, utilizada en el backend mediante la separación de rutas, middlewares, controladores y servicios. Cada capa tiene una responsabilidad definida: las rutas definen los endpoints disponibles, los middlewares validan la autenticación y aplican medidas de seguridad, los controladores procesan las solicitudes o respuestas y los servicios contienen la lógica de negocio y el acceso a los datos.
+
+El patrón \textbf{Singleton} se utiliza en la configuración del backend para las conexiones con servicios externos. La instancia del cliente de Supabase y la instancia de Firebase Admin se crean una sola vez y se reutilizan durante toda la ejecución del servidor, evitando la creación innecesaria de conexiones.
+
+El patrón \textbf{Repository} se aplica de manera implícita en los servicios del backend, que encapsulan el acceso a la base de datos y exponen métodos de consulta y operación. De esta forma, los controladores no acceden directamente a Supabase, sino que delegan esa responsabilidad a los servicios.
+
+En el frontend, la comunicación con el backend se centraliza en un \textbf{cliente HTTP único} (ApiClient), que encapsula las solicitudes GET, POST, PATCH y DELETE, el manejo de errores y la inclusión del token de autenticación. Las pantallas de la aplicación utilizan este cliente a través de los servicios correspondientes.
+
+\subsection{Consideraciones de escalabilidad y mantenimiento}
+
+El sistema está diseñado para evolucionar de forma gradual en futuras versiones. La arquitectura por capas del backend permite incorporar nuevos módulos sin alterar los existentes, ya que cada funcionalidad se organiza en rutas, controladores y servicios independientes.
+
+La base de datos gestionada por Supabase facilita la ampliación del modelo con nuevas tablas y relaciones, y el almacenamiento de archivos puede crecer sin requerir cambios en la estructura del sistema.
+
+En cuanto a los nuevos servicios, la integración con Firebase Cloud Messaging deja abierta la posibilidad de ampliar el sistema de notificaciones a otros tipos de alertas. Del mismo modo, los flujos de automatización configurados en n8n pueden extenderse para cubrir nuevas necesidades de comunicación.
+
+El mantenimiento del código se apoya en la separación de responsabilidades, el formato estandarizado de respuesta de la API y el manejo centralizado de errores, lo que facilita la identificación y corrección de fallos. Para futuras versiones se recomienda mantener esta estructura y ampliar gradualmente la cobertura de pruebas y la documentación de los endpoints.
+
+\section{RESULTADOS Y CONCLUSIONES}
+
+\subsection{Resultados obtenidos}
+
+El proyecto ha sido completado en su totalidad. Durante los sprints ejecutados se implementaron los módulos principales del sistema, incluyendo la autenticación de usuarios, la gestión de usuarios por parte del administrador, el registro y visualización de reportes de acumulación de basura, el sistema de notificaciones mediante Firebase Cloud Messaging, el monitoreo de unidades recolectoras, la clasificación de residuos y las estadísticas por zona. Adicionalmente, en el Sprint 6 se realizó el despliegue completo del sistema en producción, migrando el backend a Railway, la instancia de n8n a Railway, la aplicación web React + Vite a Vercel, y configurando el bot de Telegram para producción.
+
+Al comparar los objetivos planteados al inicio del proyecto con lo implementado, se observa un cumplimiento completo. El objetivo general, orientado a la gestión de notificaciones, reportes y monitoreo de la recolección de residuos, se ha cumplido satisfactoriamente, con todos los módulos desarrollados, integrados y desplegados en producción.
+
+En relación con los objetivos específicos, todos han sido desarrollados e integrados. El sistema de alertas y notificaciones se implementó con Firebase Cloud Messaging, el módulo de reportes de acumulación de basura permite registrar incidencias con ubicación geográfica y fotografía, la consulta de horarios y rutas está disponible mediante la plataforma web y el bot de Telegram, el monitoreo de unidades se implementó con mapas interactivos y la clasificación de residuos se incorporó al registro de reportes.
+
+En cuanto al Product Backlog, las historias de usuario correspondientes a los sprints 1 al 6 se encuentran documentadas como completadas, incluyendo las historias de despliegue y migración a producción del Sprint 6. El sistema se encuentra completamente operativo en producción.
+
+\subsection{Dificultades, riesgos encontrados y cómo se solucionaron}
+
+Durante el desarrollo del proyecto se presentaron diversas dificultades que fueron identificadas y resueltas por el equipo.
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Coordinación del equipo y gestión del tiempo.} Debido a los compromisos laborales de los integrantes, las reuniones se realizaron en horarios de tarde y fines de semana. Esta dificultad se manejó mediante una comunicación constante y reuniones de coordinación adicionales entre los equipos de backend y frontend.
+
+    \item \textbf{Integración entre frontend y backend.} Durante los primeros sprints se presentaron dificultades para conectar la aplicación móvil con los servicios del backend. Para resolverlo, se documentaron los endpoints de la API y se implementaron pruebas tempranas de integración que permitieron detectar errores antes del final de cada sprint.
+
+    \item \textbf{Configuración del entorno de desarrollo.} La instalación de Flutter en equipos con Windows demandó más tiempo del esperado durante el Sprint 0. El equipo resolvió esta situación compartiendo los procedimientos de configuración y verificando la compatibilidad de cada entorno.
+
+    \item \textbf{Integración con Supabase.} El uso de Supabase como plataforma Backend-as-a-Service requirió la configuración adecuada de la base de datos PostgreSQL, la autenticación y el almacenamiento de archivos. La integración se fue ajustando durante los sprints a medida que se incorporaban nuevos módulos al sistema.
+
+    \item \textbf{Firebase Cloud Messaging.} La implementación de notificaciones push requirió la integración de Firebase en el backend y la obtención de tokens en la aplicación móvil. El equipo documentó el flujo completo del sistema de notificaciones y validó los eventos antes del envío, evitando notificaciones duplicadas.
+
+    \item \textbf{Integración de módulos.} La incorporación progresiva de nuevos módulos, como el monitoreo de unidades y las estadísticas por zona, requirió mantener la coherencia entre el modelo de datos y los servicios del backend. Esta situación se manejó con reuniones de coordinación y la centralización de la información en el backend.
+
+    \item \textbf{Migración tecnológica y cambios de arquitectura.} Durante el proyecto se adoptaron tecnologías como Supabase, que reemplazó el almacenamiento local inicial, y Firebase Cloud Messaging para las notificaciones. Estos cambios requirieron ajustes en el entorno de desarrollo planificado en el Sprint 0, pero permitieron contar con servicios más adecuados para el sistema.
+\end{itemize}
+
+\subsection{Conclusiones generales}
+
+El desarrollo del proyecto permitió implementar un sistema web y móvil orientado a la gestión de la recolección de residuos sólidos urbanos, siguiendo la metodología Scrum. La organización del trabajo en seis sprints facilitó el avance progresivo y la incorporación de nuevas funcionalidades de forma ordenada.
+
+El uso de una arquitectura por capas en el backend permitió mantener una separación clara de responsabilidades entre las rutas, los controladores y los servicios, lo que facilitó la incorporación de nuevos módulos y el mantenimiento del código.
+
+La integración de servicios externos como Supabase y Firebase Cloud Messaging permitió cubrir necesidades importantes del sistema, como la gestión de la base de datos, el almacenamiento de archivos y el envío de notificaciones push hacia los dispositivos móviles.
+
+El despliegue del sistema en plataformas cloud (Railway para el backend y n8n, Vercel para la aplicación web React + Vite) permitió garantizar la disponibilidad del sistema en producción, validando la comunicación entre todos los componentes: Flutter, backend, n8n, Telegram Bot y Supabase.
+
+La metodología Scrum, combinada con el registro exclusivo de historias de usuario completadas, permitió mantener una visión realista del progreso y evitar la documentación de funcionalidades no implementadas.
+
+\subsection{Recomendaciones para futuros desarrollos}
+
+Para futuras versiones del sistema se recomienda:
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Ampliar la cobertura de pruebas automatizadas tanto en el backend como en el frontend, con el fin de detectar errores de forma temprana.
+
+    \item Incorporar un sistema de gestión de estado en la aplicación móvil Flutter (Provider, BLoC o Riverpod) para mejorar la escalabilidad de las pantallas y la comunicación entre módulos.
+
+    \item Evaluar la posibilidad de ampliar el sistema de notificaciones a otros tipos de alertas, aprovechando la infraestructura de Firebase Cloud Messaging ya implementada.
+
+    \item Implementar integración continua (CI/CD) utilizando GitHub Actions para automatizar las pruebas y el despliegue en Railway y Vercel.
+
+    \item Ampliar la funcionalidad del bot de Telegram para incluir notificaciones proactivas sobre cambios en los horarios de recolección.
+
+    \item Documentar el proceso de despliegue y configuración de variables de entorno para facilitar la incorporación de nuevos desarrolladores al proyecto.
+
+    \item Mantener la estructura de sprints de la metodología Scrum para la incorporación de nuevas funcionalidades, registrando únicamente las historias de usuario realmente completadas.
+\end{itemize}
+
+\section{MANUAL DE USUARIO BÁSICO}
+
+\subsection{Requisitos de instalación o acceso}
+
+Para utilizar el sistema se requiere un dispositivo móvil con sistema operativo Android (versión 5.0 o superior), ya que la aplicación móvil fue desarrollada con Flutter para esta plataforma. También es posible acceder a las funcionalidades administrativas mediante un navegador web a través de la aplicación React + Vite publicada en Vercel.
+
+El sistema requiere conexión a internet para acceder a los mapas, los reportes, las notificaciones en tiempo real y los servicios del backend alojado en Railway.
+
+\subsection{Descripción de módulos}
+
+El sistema cuenta con los siguientes módulos implementados:
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Autenticación:} permite a los usuarios iniciar sesión y registrarse en la aplicación móvil mediante su correo electrónico y contraseña.
+
+    \item \textbf{Gestión de usuarios:} permite al administrador listar, filtrar, crear, deshabilitar y rehabilitar usuarios desde el panel administrativo.
+
+    \item \textbf{Reportes de acumulación de basura:} permite a los ciudadanos registrar incidencias con descripción, distrito, ubicación geográfica y fotografía.
+
+    \item \textbf{Visualización de reportes:} permite al administrador consultar los reportes registrados con sus detalles y ubicación.
+
+    \item \textbf{Consulta de horarios y rutas:} permite consultar los horarios de recolección según la zona, a través de la plataforma web y el bot de Telegram.
+
+    \item \textbf{Notificaciones:} permite informar a los ciudadanos cuando la unidad recolectora se encuentra próxima a su ubicación mediante Firebase Cloud Messaging.
+
+    \item \textbf{Monitoreo de unidades:} permite visualizar la ubicación de las unidades recolectoras mediante mapas interactivos.
+
+    \item \textbf{Clasificación de residuos:} permite seleccionar el tipo de residuo al registrar un reporte.
+
+    \item \textbf{Estadísticas:} permite al administrador consultar información consolidada sobre los residuos registrados por zona.
+\end{itemize}
+
+
+\subsection{Pasos para usar el sistema}
+
+Para utilizar la aplicación móvil, el ciudadano debe iniciar sesión con su correo electrónico y contraseña.
+
+% FIGURA PENDIENTE: Pantalla de inicio de sesión
+
+Una vez iniciada la sesión, el usuario accede al menú principal de la aplicación, desde donde puede consultar los módulos disponibles según su rol.
+
+% FIGURA PENDIENTE: Pantalla principal de la aplicación
+
+Para registrar un reporte de acumulación de basura, el ciudadano debe seleccionar la opción de reporte, indicar la descripción, el distrito, la ubicación y adjuntar una fotografía.
+
+% FIGURA PENDIENTE: Pantalla de registro de reporte de basura
+
+El administrador, por su parte, puede ingresar al panel de administración web para gestionar usuarios, visualizar reportes, consultar estadísticas y acceder al monitoreo de las unidades recolectoras.
+
+% FIGURA PENDIENTE: Panel de administración web
+
+\subsection{Flujos principales}
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Inicio de sesión:} el usuario ingresa su correo y contraseña en la pantalla de inicio. El sistema valida las credenciales y permite el acceso al menú principal.
+
+    \item \textbf{Gestión de usuarios:} el administrador accede al módulo de gestión de usuarios, donde puede listar, filtrar, deshabilitar y rehabilitar usuarios.
+
+    \item \textbf{Reporte de incidencias:} el ciudadano registra un reporte de acumulación de basura indicando la descripción, el distrito, la ubicación y una fotografía.
+
+    \item \textbf{Consulta de horarios:} el ciudadano consulta los horarios y rutas de recolección según su zona mediante la plataforma web o el bot de Telegram.
+
+    \item \textbf{Notificaciones:} el sistema envía una notificación al dispositivo móvil cuando la unidad recolectora se encuentra próxima a la ubicación del ciudadano.
+
+    \item \textbf{Monitoreo:} el administrador visualiza la ubicación de las unidades recolectoras mediante un mapa interactivo.
+\end{itemize}
+
+
+\subsection{Contacto para soporte}
+
+Para consultas o soporte relacionado con el sistema, puede comunicarse con el equipo de desarrollo del proyecto.
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Correo electrónico:} [correo del equipo de soporte]
+\item Equipo del proyecto
+\item Repositorio de referencia en GitHub
+\end{itemize}
+
+
+\section{ANEXOS}
+
+Los anexos del presente informe se incorporarán de acuerdo con la evidencia generada durante el desarrollo del proyecto.
+
+\subsection{Anexo A: Código fuente}
+
+Repositorio de referencia en GitHub.
+
+\subsection{Anexo B: Manual técnico}
+
+La documentación técnica del backend se encuentra disponible en el archivo \texttt{DOCUMENTACION\_TECNICA.md} dentro del directorio \texttt{backend/} del repositorio. La documentación técnica del frontend Flutter se encuentra en los archivos \texttt{FRONTEND\_DOCUMENTACION\_TECNICA.md} y \texttt{FIXES\_SPRINT\_ESTABILIZACION.md} dentro del directorio \texttt{lib/} del repositorio.
+
+\subsection{Anexo C: Capturas de Scrum}
+
+\subsection{Anexo D: Encuestas o feedback}
+
+\subsection{Anexo E: Cronograma real vs. planificado}
+
+El proyecto se ejecutó en seis sprints, desde la configuración del entorno de desarrollo (Sprint 0) hasta el despliegue en producción (Sprint 6). El cronograma real se ajustó a las necesidades del desarrollo, priorizando la entrega de funcionalidades completas sobre el cumplimiento estricto de fechas planificadas.
+
+\end{document}

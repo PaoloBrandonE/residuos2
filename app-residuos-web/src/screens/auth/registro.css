@@ -1,0 +1,34 @@
+.auth-select {
+  width: 100%;
+  padding: 15px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 30px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.auth-select:focus {
+  border-color: #9333ea;
+  border-width: 2px;
+}
+
+.auth-select option {
+  background: #12122a;
+  color: #fff;
+}
+
+.auth-rol-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}

@@ -1,0 +1,743 @@
+/* ── Perfil Ciudadano — Rediseño dashboard panel ── */
+
+.perfil-screen {
+  position: relative;
+  min-height: 100vh;
+  background: #0d0d1a;
+  color: #e2e8f0;
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+.perfil-screen *,
+.perfil-screen *::before,
+.perfil-screen *::after {
+  box-sizing: border-box;
+}
+
+/* ── Layout ───────────────────────────────────────── */
+
+.perfil-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Sidebar ──────────────────────────────────────── */
+
+.perfil-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.03);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  padding: 14px 12px;
+}
+
+.perfil-sidebar-user {
+  padding: 10px;
+  background: rgba(124, 58, 237, 0.08);
+  border-radius: 12px;
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.perfil-avatar-sb {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(124, 58, 237, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c4b5fd;
+  font-weight: 700;
+  font-size: 15px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.perfil-avatar-sb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.perfil-sidebar-info {
+  min-width: 0;
+}
+
+.perfil-sidebar-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.perfil-sidebar-role {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.perfil-sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.perfil-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: all 0.15s ease;
+}
+
+.perfil-nav-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+}
+
+.perfil-nav-item.active {
+  background: rgba(124, 58, 237, 0.12);
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  color: #e9d5ff;
+}
+
+.perfil-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: none;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: rgba(248, 113, 113, 0.8);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  margin-top: auto;
+  transition: all 0.15s ease;
+}
+
+.perfil-logout-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+}
+
+/* ── Main ─────────────────────────────────────────── */
+
+.perfil-main {
+  flex: 1;
+  padding: 24px 28px;
+  overflow-y: auto;
+  max-height: 100vh;
+}
+
+.perfil-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 16px;
+}
+
+.perfil-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  color: #f8fafc;
+  letter-spacing: -0.3px;
+}
+
+.perfil-subtitle {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  margin: 3px 0 0;
+}
+
+.perfil-header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ── Grid 2 columnas ──────────────────────────────── */
+
+.perfil-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.perfil-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Tarjeta genérica ─────────────────────────────── */
+
+.perfil-card {
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.perfil-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.perfil-card-title-row h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+  color: #e2e8f0;
+}
+
+/* ── Header de perfil (avatar + nombre) ───────────── */
+
+.perfil-card-header-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.perfil-avatar-lg {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #4c1d95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 2px solid rgba(147, 51, 234, 0.4);
+}
+
+.perfil-avatar-lg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.perfil-card-header-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.perfil-card-name {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.perfil-card-mail {
+  display: block;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 1px;
+}
+
+.perfil-badge-rol {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(124, 58, 237, 0.15);
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  color: #c4b5fd;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.perfil-avatar-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.perfil-file-input-hidden {
+  display: none;
+}
+
+.perfil-btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-size: 16px;
+}
+
+.perfil-btn-icon:hover {
+  background: rgba(124, 58, 237, 0.2);
+  border-color: rgba(124, 58, 237, 0.4);
+  color: #c4b5fd;
+}
+
+.perfil-btn-icon-upload {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: rgba(34, 197, 94, 0.3);
+  color: #4ade80;
+}
+
+.perfil-btn-icon-upload:hover {
+  background: rgba(34, 197, 94, 0.25);
+}
+
+.perfil-btn-icon-upload:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Info grid (vista no-edit) ────────────────────── */
+
+.perfil-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.perfil-info-item {
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.perfil-info-label {
+  display: block;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: rgba(255, 255, 255, 0.35);
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+
+.perfil-info-value {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+/* ── Formulario de edición ────────────────────────── */
+
+.perfil-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.perfil-field {
+  margin-bottom: 10px;
+}
+
+.perfil-form .perfil-field {
+  margin-bottom: 10px;
+}
+
+.perfil-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 4px;
+}
+
+/* ── Inputs ───────────────────────────────────────── */
+
+.perfil-input {
+  width: 100%;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.perfil-input:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.3);
+}
+
+.perfil-input::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+/* ── Botones ──────────────────────────────────────── */
+
+.perfil-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.perfil-btn:hover {
+  opacity: 0.92;
+}
+
+.perfil-btn:active {
+  transform: scale(0.98);
+}
+
+.perfil-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.perfil-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.7);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.perfil-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #e2e8f0;
+}
+
+.perfil-btn-outline:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.perfil-btn-text {
+  background: none;
+  border: none;
+  color: #c4b5fd;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s ease;
+}
+
+.perfil-btn-text:hover {
+  color: #e9d5ff;
+}
+
+.perfil-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.perfil-btn-danger:hover {
+  opacity: 0.9;
+}
+
+.perfil-btn-danger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.perfil-btn-danger-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 9px;
+  background: rgba(239, 68, 68, 0.06);
+  color: rgba(248, 113, 113, 0.8);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.perfil-btn-danger-outline:hover {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #fca5a5;
+}
+
+.perfil-btn-danger-outline:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Acciones row ─────────────────────────────────── */
+
+.perfil-acciones-row {
+  display: flex;
+  gap: 8px;
+}
+
+.perfil-acciones-row .perfil-btn-outline,
+.perfil-acciones-row .perfil-btn-danger-outline {
+  flex: 1;
+  justify-content: center;
+}
+
+/* ── Mapa Leaflet + OpenStreetMap ─────────────────── */
+
+.perfil-mapa-hint {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+  margin: 0 0 8px;
+}
+
+.perfil-leaflet-wrapper {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 8px;
+}
+
+.perfil-leaflet-wrapper.perfil-mapa-mini {
+  height: 140px;
+}
+
+/* Leaflet container inside our wrapper */
+.perfil-leaflet-wrapper .leaflet-container {
+  width: 100% !important;
+  height: 220px !important;
+  border-radius: 10px;
+  background: #1a1a2e;
+  z-index: 1;
+}
+
+.perfil-leaflet-wrapper.perfil-mapa-mini .leaflet-container {
+  height: 140px !important;
+}
+
+/* Dark theme overlay for Leaflet tiles (invert + hue-rotate para estilo oscuro) */
+.perfil-leaflet-wrapper .leaflet-tile {
+  filter: invert(0.92) hue-rotate(180deg) brightness(0.85) saturate(0.5);
+}
+
+.perfil-leaflet-wrapper .leaflet-control-zoom a {
+  background: rgba(30, 30, 50, 0.95) !important;
+  color: #c4b5fd !important;
+  border-color: rgba(124, 58, 237, 0.3) !important;
+}
+
+.perfil-leaflet-wrapper .leaflet-control-zoom a:hover {
+  background: rgba(60, 40, 90, 0.95) !important;
+}
+
+/* Ocultar atribución para look más limpio */
+.perfil-leaflet-wrapper .leaflet-control-attribution {
+  display: none;
+}
+
+.perfil-coords-display {
+  display: flex;
+  gap: 16px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+/* ── Toast ────────────────────────────────────────── */
+
+.perfil-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  max-width: 90vw;
+  text-align: center;
+  animation: perfil-toast-in 0.25s ease;
+}
+
+@keyframes perfil-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* ── Modal ────────────────────────────────────────── */
+
+.perfil-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: perfil-fade-in 0.15s ease;
+}
+
+@keyframes perfil-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.perfil-modal {
+  width: 90%;
+  max-width: 440px;
+  background: #1a1a2e;
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.perfil-modal-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #f8fafc;
+}
+
+.perfil-modal-desc {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.perfil-modal-desc strong {
+  color: #ef4444;
+}
+
+.perfil-modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* ── Responsive ───────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .perfil-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .perfil-sidebar {
+    display: none;
+  }
+
+  .perfil-main {
+    padding: 16px;
+    max-height: none;
+  }
+
+  .perfil-header {
+    flex-direction: column;
+  }
+
+  .perfil-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .perfil-card-header-row {
+    flex-wrap: wrap;
+  }
+
+  .perfil-avatar-upload {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+
+  .perfil-form-row,
+  .perfil-info-grid {
+    grid-template-columns: 1fr;
+  }
+}

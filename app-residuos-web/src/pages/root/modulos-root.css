@@ -1,0 +1,10 @@
+/* Modulos Root - arquitectura preparada (FASE 6) */
+.mod-pendiente { padding: 40px 24px; text-align: center; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; font-family: 'Poppins', system-ui, sans-serif; }
+.mod-pendiente-icon { font-size: 48px; margin-bottom: 12px; }
+.mod-pendiente-titulo { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+.mod-pendiente-desc { font-size: 13px; color: rgba(255,255,255,0.5); max-width: 480px; margin: 0 auto 16px; line-height: 1.5; }
+.mod-pendiente-endpoints { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
+.mod-pendiente-endpoints code { padding: 6px 12px; border-radius: 8px; background: rgba(147,51,234,0.12); border: 1px solid rgba(147,51,234,0.3); color: #B06EF5; font-size: 11px; }
+.mod-pendiente-btn { padding: 10px 20px; border-radius: 10px; border: 1px solid rgba(147,51,234,0.4); background: rgba(147,51,234,0.2); color: #B06EF5; font-family: 'Poppins', system-ui, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; }
+.mod-pendiente-btn:hover { opacity: 0.8; }
+.mod-pendiente-btn:disabled { opacity: 0.4; cursor: default; }
